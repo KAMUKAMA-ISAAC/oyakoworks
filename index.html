@@ -23,10 +23,11 @@ nav a:hover,footer a:hover{text-decoration:underline;text-underline-offset:6px}
 .btn:hover{background:#303631;color:white}
 header a:focus-visible,header button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 svg{width:18px;height:18px;stroke:currentColor;stroke-width:1.5;fill:none}
-.hero{position:relative;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:75px var(--edge);min-height:max(550px,50vw);color:white;background:linear-gradient(90deg,#101813a8,#10181377 35%,transparent 63%),linear-gradient(0deg,#10181355,transparent 60%),url(oyako-evening.webp) center top/cover #343831}
+.hero{position:relative;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:75px var(--edge);min-height:max(550px,50vw);color:white;background:linear-gradient(90deg,#101813a8,#10181377 35%,transparent 63%),linear-gradient(0deg,#10181355,transparent 60%),#343831;isolation:isolate;overflow:hidden}
 h1,h2{font:400 clamp(48px,5.6vw,88px)/1.04 Georgia,serif;letter-spacing:-.045em;margin:24px 0} .hero-line{display:block} .hero-financial{white-space:nowrap}
 h2{font-size:clamp(40px,4.3vw,84px);margin-top:14px}
 small{display:flex;align-items:center;gap:15px;text-transform:uppercase;letter-spacing:.19em;font:bold 11px/1.6 Arial,sans-serif;letter-spacing:.18em}
+.hero::before{content:"";position:absolute;inset:-2%;z-index:-1;background:url(oyako-evening.webp) center top/cover no-repeat;transform:perspective(1100px) rotateY(-3deg) rotateX(1deg) scale(1.055);transform-origin:58% 48%;animation:heroFloat 13s ease-in-out infinite alternate;will-change:transform}.hero>*{position:relative}@keyframes heroFloat{0%{transform:perspective(1100px) rotateY(-3deg) rotateX(1deg) scale(1.055)}100%{transform:perspective(1100px) rotateY(2deg) rotateX(-1deg) scale(1.09)}}
 .hero p{margin:0 0 34px;max-width:435px;font-size:18px;line-height:1.55}
 .more{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:12px 26px;background:var(--paper);color:var(--accent);border:1px solid var(--paper);border-radius:3px;font-size:15px;font-weight:600;letter-spacing:.015em;line-height:1.4;transition:color .2s,background .2s}
 .more:hover,.more:active{background:var(--accent);color:white}
@@ -156,6 +157,39 @@ figcaption button:hover{background:var(--accent);color:white}
 .principles h3{margin:0 0 14px;color:var(--accent);font:400 clamp(25px,2.2vw,38px)/1.2 Georgia,serif;letter-spacing:-.025em}
 #about .principles p{font:clamp(16px,1.15vw,20px)/1.6 Arial,sans-serif;letter-spacing:normal}
 @media(max-width:760px){.principles{grid-template-columns:1fr;margin-top:28px}}
+
+.gallery-open{display:inline-flex;align-items:center;gap:18px;margin-top:12px;padding:13px 18px;border:1px solid var(--accent);border-radius:2px;background:transparent;color:var(--accent);font:600 14px Arial,sans-serif;cursor:pointer;transition:background .2s,color .2s}
+.gallery-open:hover{background:var(--accent);color:white}
+.gallery-dialog,.image-dialog{border:0;padding:0;color:var(--ink);background:var(--paper);box-shadow:0 25px 90px #1115}
+.gallery-dialog{width:min(1120px,calc(100% - 40px));max-width:none;max-height:min(88vh,900px);overflow:auto;padding:clamp(22px,4vw,48px)}
+.gallery-dialog::backdrop,.image-dialog::backdrop{background:#101813c9;backdrop-filter:blur(7px)}
+.gallery-dialog-head{display:flex;align-items:flex-start;justify-content:space-between;gap:20px;margin-bottom:28px}
+.gallery-dialog-head small{color:var(--accent)}
+.gallery-dialog-head h2{font-size:clamp(30px,4vw,48px);margin:8px 0 0}
+.gallery-close,.image-close{display:grid;place-items:center;width:44px;height:44px;border:1px solid #b8bdb6;border-radius:50%;background:transparent;color:var(--accent);font:300 30px/1 Arial;cursor:pointer;flex:none}
+.gallery-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,2vw,24px)}
+.gallery-tile{position:relative;display:block;padding:9px;border:1px solid #d7d4ca;background:#fff;box-shadow:0 5px 18px #27251b12;cursor:zoom-in;text-align:left;transition:transform .25s,box-shadow .25s}
+.gallery-tile:hover{transform:translateY(-4px);box-shadow:0 12px 26px #27251b20}
+.gallery-tile img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+.gallery-tile span{display:block;padding:10px 4px 3px;color:var(--accent);font:600 12px Arial,sans-serif;letter-spacing:.04em}
+.image-dialog{width:min(1100px,calc(100% - 28px));max-width:none;max-height:92vh;overflow:visible;padding:18px;background:#f8f6f0}
+.image-dialog img{display:block;width:100%;max-height:calc(92vh - 100px);object-fit:contain}
+.image-dialog p{margin:10px 4px 0;color:var(--accent);font:14px Arial,sans-serif}
+.image-close{position:absolute;right:8px;top:8px;z-index:2;background:#faf9f6eF}
+@media(max-width:760px){
+ .hero::before{animation:heroFloatMobile 15s ease-in-out infinite alternate;transform:scale(1.045)}
+ @keyframes heroFloatMobile{from{transform:perspective(900px) rotateY(-1.8deg) scale(1.045)}to{transform:perspective(900px) rotateY(1.8deg) scale(1.075)}}
+ .gallery-open{margin-top:8px;min-height:44px;font-size:13px}
+ .gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .gallery-dialog{width:calc(100% - 20px);max-height:91vh;padding:18px 14px}
+ .gallery-dialog-head{margin-bottom:18px}
+ .gallery-dialog-head h2{font-size:28px}
+ .gallery-tile{padding:6px}
+ .gallery-tile img{aspect-ratio:3/4}
+ .gallery-tile span{font-size:11px;padding-top:8px}
+ .image-dialog{padding:10px}
+}
+@media(prefers-reduced-motion:reduce){.hero::before{animation:none;transform:none}.gallery-tile{transition:none}}
 </style></head>
 <body id="home"><header>
 <a href="#home"><img class="logo" src="oyako.svg" alt="Oyako Works Limited"></a>
@@ -168,7 +202,7 @@ figcaption button:hover{background:var(--accent);color:white}
 <main>
 <div class="hero">
 <small>Oyako Works Limited</small>
-<h1><span class="hero-line">Construction</span><span class="hero-line">Real Estate</span><span class="hero-line hero-financial"><span>Financial</span> <span>Consultancy</span></span></h1>
+<h1><span class="hero-line">Construction <span aria-hidden="true">&amp;</span></span><span class="hero-line">Real Estate <span aria-hidden="true">&amp;</span></span><span class="hero-line hero-financial"><span>Financial</span> <span>Consultancy</span></span></h1>
 <p>Professional construction, real estate and financial consultancy services in Uganda.</p>
 <a class="more" href="#services">Explore our services</a>
 </div>
@@ -200,7 +234,7 @@ figcaption button:hover{background:var(--accent);color:white}
 </details></div></section>
 <section id="gallery" aria-labelledby="gallery-title">
 <div><small>Gallery</small><h2 id="gallery-title">Our projects</h2>
-<p><span class="wide-copy">Take a closer look at our work, from preparing a site and putting up scaffolding to the final exterior finishes.</span><span class="short-copy">From site preparation to the finished building.</span></p></div>
+<p><span class="wide-copy">Take a closer look at our work, from preparing a site and putting up scaffolding to the final exterior finishes.</span><span class="short-copy">From site preparation to the finished building.</span></p><button class="gallery-open" type="button" aria-haspopup="dialog" aria-controls="gallery-dialog">View full gallery <span aria-hidden="true">↗</span></button></div>
 <figure aria-label="Oyako Works project photos" aria-roledescription="slideshow">
 <div class="photos">
 <img class="active" src="construction.webp" alt="Scaffolding around a building under construction" draggable="false">
@@ -218,6 +252,7 @@ figcaption button:hover{background:var(--accent);color:white}
 <button aria-label="Pause slideshow">Ⅱ</button>
 <button aria-label="Next image"><svg viewBox="0 0 24 24"><path d="M3 12H21M13 4L21 12L13 20"/></svg></button>
 </figcaption></figure></section>
+<dialog id="gallery-dialog" class="gallery-dialog" aria-labelledby="gallery-dialog-title"><div class="gallery-dialog-head"><div><small>Selected work</small><h2 id="gallery-dialog-title">The project gallery</h2></div><button class="gallery-close" type="button" aria-label="Close gallery">×</button></div><div class="gallery-grid"><button class="gallery-tile" type="button" data-image="construction.webp" data-alt="Scaffolding around a building under construction"><img src="construction.webp" alt="Scaffolding around a building under construction" loading="lazy"><span>View image ↗</span></button><button class="gallery-tile" type="button" data-image="oyako-residence.webp" data-alt="Completed exterior with black balcony railings and a paved courtyard"><img src="oyako-residence.webp" alt="Completed exterior with black balcony railings and a paved courtyard" loading="lazy"><span>View image ↗</span></button><button class="gallery-tile" type="button" data-image="hillside-building.webp" data-alt="Scaffolded building with hillside homes in the distance"><img src="hillside-building.webp" alt="Scaffolded building with hillside homes in the distance" loading="lazy"><span>View image ↗</span></button><button class="gallery-tile" type="button" data-image="site-preparation.webp" data-alt="Site preparation on a hillside with a red tipper truck"><img src="site-preparation.webp" alt="Site preparation on a hillside with a red tipper truck" loading="lazy"><span>View image ↗</span></button><button class="gallery-tile" type="button" data-image="exterior-plastering.webp" data-alt="Workers plastering the exterior beneath a tiled roof"><img src="exterior-plastering.webp" alt="Workers plastering the exterior beneath a tiled roof" loading="lazy"><span>View image ↗</span></button><button class="gallery-tile" type="button" data-image="courtyard.webp" data-alt="Scaffolding along two wings of the building"><img src="courtyard.webp" alt="Scaffolding along two wings of the building" loading="lazy"><span>View image ↗</span></button><button class="gallery-tile" type="button" data-image="earthworks.webp" data-alt="Excavator and tipper truck at work on site"><img src="earthworks.webp" alt="Excavator and tipper truck at work on site" loading="lazy"><span>View image ↗</span></button><button class="gallery-tile" type="button" data-image="front-elevation.webp" data-alt="Front elevation with window grilles and timber scaffolding"><img src="front-elevation.webp" alt="Front elevation with window grilles and timber scaffolding" loading="lazy"><span>View image ↗</span></button><button class="gallery-tile" type="button" data-image="roofline.webp" data-alt="Terracotta roof tiles above exposed brickwork"><img src="roofline.webp" alt="Terracotta roof tiles above exposed brickwork" loading="lazy"><span>View image ↗</span></button></div></dialog><dialog id="image-dialog" class="image-dialog" aria-label="Expanded project photograph"><button class="image-close" type="button" aria-label="Close image">×</button><img id="expanded-image" alt=""><p id="expanded-caption"></p></dialog>
 <section id="about"><div><small>About us</small><h2>Oyako Works <br>Limited</h2></div><p><span class="wide-copy">A decision to buy land often leads to questions about building costs, rental demand and who will look after the property. At Oyako Works, you can discuss all three with the same team.</span><span class="short-copy">Our team helps you assess building costs, understand rental demand and manage your property.</span></p>
 <div class="principles">
 <article><h3>Our Mission</h3><p>To exceed our clients’ expectations on every project through careful budgeting and exceptional workmanship, from the foundations to the final coat of paint.</p></article>
@@ -272,4 +307,21 @@ if('IntersectionObserver' in window){
  },{threshold:[0,.25]}).observe(photos)
 }else{inView=true}
 schedule()
+
+const galleryDialog=document.querySelector('#gallery-dialog')
+const imageDialog=document.querySelector('#image-dialog')
+const expandedImage=document.querySelector('#expanded-image')
+const expandedCaption=document.querySelector('#expanded-caption')
+document.querySelector('.gallery-open').addEventListener('click',()=>galleryDialog.showModal())
+document.querySelector('.gallery-close').addEventListener('click',()=>galleryDialog.close())
+galleryDialog.addEventListener('click',e=>{if(e.target===galleryDialog)galleryDialog.close()})
+document.querySelectorAll('.gallery-tile').forEach(tile=>tile.addEventListener('click',()=>{
+ expandedImage.src=tile.dataset.image
+ expandedImage.alt=tile.dataset.alt
+ expandedCaption.textContent=tile.dataset.alt
+ imageDialog.showModal()
+}))
+document.querySelector('.image-close').addEventListener('click',()=>imageDialog.close())
+imageDialog.addEventListener('click',e=>{if(e.target===imageDialog)imageDialog.close()})
+
 </script></body></html>
