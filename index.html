@@ -98,8 +98,8 @@ figure{margin:0;min-width:0}
 .photos img:nth-child(4){object-position:98% center}
 .photos:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,transparent 65%,#1a150e38)}
 .photos .active{opacity:1}
-figcaption{display:flex;gap:5px;align-items:center;padding-top:12px;color:var(--accent);font-size:14px}
-figcaption span{margin-right:auto;letter-spacing:.1em}
+figcaption{display:flex;justify-content:center;gap:5px;align-items:center;padding-top:12px;color:var(--accent);font-size:14px}
+
 figcaption button{display:grid;place-items:center;width:46px;height:46px;border:1px solid #b6bcb6;border-radius:50%;color:inherit;background:none;cursor:pointer;padding:0}
 figcaption button:hover{background:var(--accent);color:white}
 @media(min-width:761px) and (max-width:1080px){
@@ -163,7 +163,7 @@ figcaption button:hover{background:var(--accent);color:white}
 <img src="site-preparation.webp" aria-hidden="true" alt="Site preparation on a hillside with a red tipper truck" draggable="false">
 <img src="earthworks.webp" aria-hidden="true" alt="Excavator and tipper truck at work on site" draggable="false">
 </div>
-<figcaption><span>01 / 04</span>
+<figcaption>
 <button aria-label="Previous image"><svg viewBox="0 0 24 24"><path d="M21 12H3M11 4L3 12L11 20"/></svg></button>
 <button aria-label="Pause slideshow">Ⅱ</button>
 <button aria-label="Next image"><svg viewBox="0 0 24 24"><path d="M3 12H21M13 4L21 12L13 20"/></svg></button>
@@ -182,7 +182,6 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&n.classList.contain
 
 const photos=document.querySelector('.photos'),slides=photos.children
 const [prev,play,next]=document.querySelectorAll('figcaption button')
-const count=document.querySelector('figcaption span')
 let inView=false,pos=0,timer,playing=!matchMedia('(prefers-reduced-motion: reduce)').matches
 function show(step){
  pos=(pos+step+slides.length)%slides.length
@@ -190,7 +189,6 @@ function show(step){
   slide.classList.toggle('active',pos===i)
   slide.setAttribute('aria-hidden',String(i!==pos))
  })
- count.textContent=String(pos+1).padStart(2,'0')+' / '+String(slides.length).padStart(2,'0')
 }
 function schedule(){
  clearInterval(timer)
@@ -198,7 +196,7 @@ function schedule(){
  play.textContent=playing?'Ⅱ':'▶'
  play.setAttribute('aria-label',playing?'Pause slideshow':'Play slideshow')
 }
-function move(step){playing=false;schedule();show(step)}
+function move(step){show(step);schedule()}
 prev.onclick=()=>move(-1)
 next.onclick=()=>move(1)
 play.onclick=()=>{playing=!playing;schedule()}
