@@ -127,6 +127,26 @@ figcaption button:hover{background:var(--accent);color:white}
 }
 @media(max-width:760px){nav{gap:20px}figure{margin-top:26px}#gallery p{font-size:15px}}
 @media(prefers-reduced-motion:reduce){.photos img{transition:none}}
+.short-copy{display:none}
+@media(max-width:760px){
+ .wide-copy{display:none}.short-copy{display:inline}
+ body{font-size:14px;line-height:1.6}
+ .hero{--photo-height:min(80vw,390px);padding-bottom:28px}
+ .hero::before{background-size:100% 100%,cover}
+ h1{font-size:clamp(29px,7.8vw,38px);line-height:1.08;margin:10px 0}
+ .hero p,#gallery p{font-size:14px;max-width:36ch;margin-bottom:14px}
+ .hero .more{font-size:13px;min-height:44px;padding:10px 16px}
+ section{padding-block:36px}
+ h2,#contact h2{font-size:clamp(25px,6.5vw,31px);line-height:1.1;margin:8px 0 16px}
+ summary{font-size:clamp(17px,4.5vw,19px);padding:15px 0;gap:9px}
+ summary:before{font-size:11px}summary:after{width:8px;height:8px}
+ details p{margin-bottom:18px}
+ #about h2 br{display:none}
+ #about p{font:15px/1.6 Arial,sans-serif;letter-spacing:normal}
+ figure{margin-top:18px}
+ #contact{padding-block:26px}#contact div:last-child{margin-top:14px}
+ footer{padding-block:18px;gap:14px}.credits{padding-top:12px;gap:4px}
+}
 </style></head>
 <body id="home"><header>
 <a href="#home"><img class="logo" src="oyako.svg" alt="Oyako Works Limited"></a>
@@ -140,7 +160,7 @@ figcaption button:hover{background:var(--accent);color:white}
 <div class="hero">
 <small>Oyako Works Limited</small>
 <h1>Construction<br>&amp; Real Estate</h1>
-<p>We help you buy, build and manage property in Uganda, with advice on where to invest.</p>
+<p>We help you buy, build and manage property in Uganda<span class="wide-copy">, with advice on where to invest</span>.</p>
 <a class="more" href="#services">Explore our services</a>
 </div>
 <section id="services"><div><small>What we do</small><h2>Our services</h2></div>
@@ -163,7 +183,7 @@ figcaption button:hover{background:var(--accent);color:white}
 </details></div></section>
 <section id="gallery" aria-labelledby="gallery-title">
 <div><small>Gallery</small><h2 id="gallery-title">Our projects</h2>
-<p>Take a closer look at our work, from preparing a site and putting up scaffolding to the final exterior finishes.</p></div>
+<p><span class="wide-copy">Take a closer look at our work, from preparing a site and putting up scaffolding to the final exterior finishes.</span><span class="short-copy">From site preparation to the finished building.</span></p></div>
 <figure aria-label="Oyako Works project photos" aria-roledescription="slideshow">
 <div class="photos">
 <img class="active" src="construction.webp" alt="Scaffolding around a building under construction" draggable="false">
@@ -176,7 +196,7 @@ figcaption button:hover{background:var(--accent);color:white}
 <button aria-label="Pause slideshow">Ⅱ</button>
 <button aria-label="Next image"><svg viewBox="0 0 24 24"><path d="M3 12H21M13 4L21 12L13 20"/></svg></button>
 </figcaption></figure></section>
-<section id="about"><div><small>About us</small><h2>Oyako Works<br>Limited</h2></div><p>A decision to buy land often leads to questions about building costs, rental demand and who will look after the property. At Oyako Works, you can discuss all three with the same team.</p></section>
+<section id="about"><div><small>About us</small><h2>Oyako Works <br>Limited</h2></div><p><span class="wide-copy">A decision to buy land often leads to questions about building costs, rental demand and who will look after the property. At Oyako Works, you can discuss all three with the same team.</span><span class="short-copy">Our team helps you assess building costs, understand rental demand and manage your property.</span></p></section>
 <section id="contact"><div><small>Contact us</small><h2>Talk to our team</h2></div>
 <div><a class="call" href="tel:+256704353824" aria-label="Call Oyako Works on +256 704 353 824">+256 704 353 824</a></div></section>
 </main>
