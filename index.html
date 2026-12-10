@@ -102,8 +102,8 @@ figure{margin:0;min-width:0}
 .photos img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .8s;filter:contrast(1.06) saturate(.92) sepia(.055)}
 .photos img:nth-child(1){object-position:50% top;transform:scale(1.035);transform-origin:40% top}
 .photos img:nth-child(2){object-position:50% 20%}
-.photos img:nth-child(3){object-position:81% center}
-.photos img:nth-child(4){object-position:98% center}
+.photos img:nth-child(4){object-position:81% center}
+.photos img:nth-child(7){object-position:98% center}
 .photos:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,transparent 65%,#1a150e38)}
 .photos .active{opacity:1}
 figcaption{display:flex;justify-content:center;gap:5px;align-items:center;padding-top:12px;color:var(--accent);font-size:14px}
@@ -188,8 +188,13 @@ figcaption button:hover{background:var(--accent);color:white}
 <div class="photos">
 <img class="active" src="construction.webp" alt="Scaffolding around a building under construction" draggable="false">
 <img src="oyako-residence.webp" aria-hidden="true" alt="Completed exterior with black balcony railings and a paved courtyard" draggable="false">
+<img src="hillside-building.webp" style="object-position:69% center;transform:scale(1.12);transform-origin:80% bottom" aria-hidden="true" alt="Scaffolded building with hillside homes in the distance" draggable="false">
 <img src="site-preparation.webp" aria-hidden="true" alt="Site preparation on a hillside with a red tipper truck" draggable="false">
+<img src="exterior-plastering.webp" style="object-position:50% 100%" aria-hidden="true" alt="Workers plastering the exterior beneath a tiled roof" draggable="false">
+<img src="courtyard.webp" style="object-position:79% center" aria-hidden="true" alt="Scaffolding along two wings of the building" draggable="false">
 <img src="earthworks.webp" aria-hidden="true" alt="Excavator and tipper truck at work on site" draggable="false">
+<img src="front-elevation.webp" style="object-position:50% 97%" aria-hidden="true" alt="Front elevation with window grilles and timber scaffolding" draggable="false">
+<img src="roofline.webp" style="object-position:50% bottom;transform:scale(1.19);transform-origin:65% bottom" aria-hidden="true" alt="Terracotta roof tiles above exposed brickwork" draggable="false">
 </div>
 <figcaption>
 <button aria-label="Previous image"><svg viewBox="0 0 24 24"><path d="M21 12H3M11 4L3 12L11 20"/></svg></button>
