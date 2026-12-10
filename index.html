@@ -216,17 +216,12 @@ figcaption button:hover{background:var(--accent);color:white}
 @keyframes reveal-photo{from{clip-path:inset(0 100% 0 0);transform:translateX(-2%) scale(1.065)}to{clip-path:inset(0);transform:none}}
 .hero-scene:after{z-index:1}
 .hero{touch-action:pan-y pinch-zoom}
-.slide-controls button{padding:0;display:grid;place-items:center}
 .gallery-dialog{max-height:min(91dvh,900px);overscroll-behavior:contain}
 .image-dialog{max-height:92dvh;overflow:auto;overscroll-behavior:contain}
 .image-dialog img{max-height:calc(92dvh - 104px)}
 html:has(dialog[open]){overflow:hidden}
 .hero-scene:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0b1b19b5,transparent 78%)}
-.hero .slide-controls{position:absolute;right:var(--edge);bottom:22px;display:flex;gap:3px;background:#10251fc9;border-radius:30px;padding:2px}
-.hero .slide-controls[hidden]{display:none}
-.slide-controls button{cursor:pointer;background:transparent;border:0;color:white;font:20px Arial;width:44px;height:44px;border-radius:50%}
-.slide-controls button:hover,.slide-controls button:focus-visible{background:#ffffff32}
-@media(max-width:760px){.hero-scene:after{background:linear-gradient(180deg,transparent 54%,rgba(16,37,31,.16) 66%,rgba(16,37,31,.85) 87%,#10251f 100%)}.hero .slide-controls{top:12px;bottom:auto;right:12px}}
+@media(max-width:760px){.hero-scene:after{background:linear-gradient(180deg,transparent 54%,rgba(16,37,31,.16) 66%,rgba(16,37,31,.85) 87%,#10251f 100%)}}
 @media(prefers-reduced-motion:reduce){.hero-scene img.shown{animation:none}}
 
 /* Align each image in the slideshow and gallery. */
@@ -243,7 +238,7 @@ body img[src="featured/sunset.webp"]{object-position:50% 42%}
 body img[src="featured/consultancy.webp"]{object-position:50% 50%}
 body img[src="featured/advice.webp"]{object-position:50% 50%}
 .hero-scene img[src^="featured/"]{background:#10251f}
-.gallery-tile img:is([src$="/advice.webp"],[src$="/consultancy.webp"]){object-fit:contain;background:#f8f6ef}
+:is(.gallery-tile,.photos) img:is([src$="/advice.webp"],[src$="/consultancy.webp"]){object-fit:contain;background:#f8f6ef}
 @media(min-width:761px){
  .hero-scene:after{background:linear-gradient(90deg,rgba(8,26,22,.84),rgba(8,26,22,.58) 39%,transparent 72%)}
  .hero-scene img:is([src="featured/a-frame.webp"],[src="featured/gable.webp"],[src="featured/scaffold.webp"],[src="featured/apartments.webp"],[src="featured/structure.webp"],[src="featured/consultancy.webp"],[src="featured/advice.webp"]){box-sizing:border-box;padding:5% 6% 6% 55%;object-fit:contain;object-position:center}
@@ -264,7 +259,6 @@ body img[src="featured/advice.webp"]{object-position:50% 50%}
 <main>
 <div class="hero">
 <div class="hero-scene" aria-hidden="true"></div>
-<div class="slide-controls" role="group" aria-label="Project slideshow" hidden><button type="button" aria-label="Previous photograph">‹</button><button type="button" aria-label="Pause slideshow">Ⅱ</button><button type="button" aria-label="Next photograph">›</button></div>
 <small>Oyako Works Limited</small>
 <h1><span class="hero-line">Construction,</span><span class="hero-line">Real Estate &amp;</span><span class="hero-line hero-financial">Financial Consultancy</span></h1>
 <p>Professional construction, real estate and financial consultancy services in Uganda.</p>
@@ -344,15 +338,11 @@ const hero=document.querySelector('.hero')
 const heroMotion=matchMedia('(prefers-reduced-motion: reduce)')
 {
  const scene=hero.querySelector('.hero-scene')
- const controls=hero.querySelector('.slide-controls')
- const [prev,toggle,next]=controls.querySelectorAll('button')
  const photos=[...new Set(Array.from(document.querySelectorAll('.gallery-tile[data-hero]'),tile=>tile.dataset.image))]
- let index=0,playing=!heroMotion.matches,timer,request=0
+ let index=0,timer,request=0
  function scheduleHero(){
    clearTimeout(timer)
-   toggle.textContent=playing?'Ⅱ':'▶'
-   toggle.setAttribute('aria-label',playing?'Pause slideshow':'Play slideshow')
-   if(photos.length>1&&playing&&!document.hidden) timer=setTimeout(()=>step(1),6500)
+   if(photos.length>1&&!heroMotion.matches&&!document.hidden) timer=setTimeout(()=>step(1),6500)
  }
  function step(delta){
    const token=++request
@@ -371,11 +361,8 @@ const heroMotion=matchMedia('(prefers-reduced-motion: reduce)')
    img.src=photos[index]
    scheduleHero()
  }
- prev.onclick=()=>step(-1)
- next.onclick=()=>step(1)
- toggle.onclick=()=>{playing=!playing;scheduleHero()}
  document.addEventListener('visibilitychange',scheduleHero)
- heroMotion.addEventListener('change',()=>{playing=!heroMotion.matches;scheduleHero()})
+ heroMotion.addEventListener('change',scheduleHero)
  if(photos.length>1){
    let start=null
    hero.addEventListener('touchstart',e=>{start=e.touches.length===1&&!e.target.closest('button,a')?e.touches[0]:null},{passive:true})
@@ -387,7 +374,6 @@ const heroMotion=matchMedia('(prefers-reduced-motion: reduce)')
      start=null
      if(Math.abs(dx)>45&&Math.abs(dx)>1.5*Math.abs(dy))step(dx<0?1:-1)
    },{passive:true})
-   controls.hidden=false
    scheduleHero()
  }
 }
@@ -413,7 +399,14 @@ b.onclick=()=>toggle(!n.classList.contains('open'))
 document.addEventListener('click',e=>{if(!b.contains(e.target))toggle(false)})
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&n.classList.contains('open')){toggle(false);b.focus()}})
 
-const photos=document.querySelector('.photos'),slides=photos.children
+const photos=document.querySelector('.photos')
+for(const tile of document.querySelectorAll('.gallery-tile[data-hero][data-image^="featured/"]')){
+ const image=tile.querySelector('img').cloneNode()
+ image.draggable=false
+ image.setAttribute('aria-hidden','true')
+ photos.append(image)
+}
+const slides=photos.children
 const [prev,play,next]=document.querySelectorAll('figcaption button')
 let inView=false,pos=0,timer,playing=!matchMedia('(prefers-reduced-motion: reduce)').matches
 function show(step){
