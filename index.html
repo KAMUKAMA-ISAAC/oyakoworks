@@ -6,7 +6,7 @@
 <link rel="icon" href="mark.svg">
 <style>
 *{box-sizing:border-box}
-:root{--paper:#faf9f6;--ink:#222422;--accent:#19463a;--stone:#deddd6;--edge:6.4vw}
+:root{--paper:#F5F2E9;--ink:#242B28;--accent:#19463a;--stone:#E8E0D1;--champagne:#B7A47A;--edge:6.4vw}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.6 Arial,sans-serif}
 a{color:inherit;text-decoration:none}
@@ -34,8 +34,8 @@ small{display:flex;align-items:center;gap:15px;text-transform:uppercase;letter-s
 .more:focus-visible{outline:2px solid white;outline-offset:4px}
 section{scroll-margin-top:95px;padding:7vw var(--edge);display:grid;grid-template-columns:40% 1fr;gap:5%}
 section small{color:var(--accent)}
-details{border-top:1px solid #babbb4}
-details:last-child{border-bottom:1px solid #babbb4}
+details{border-top:1px solid #D5CBB8}
+details:last-child{border-bottom:1px solid #D5CBB8}
 summary{padding:22px 0;cursor:pointer;font:400 clamp(23px,2.1vw,44px)/1.2 Georgia,serif;letter-spacing:-.03em;gap:20px}
 summary::-webkit-details-marker{display:none}
 summary:before{content:attr(data-num);font:13px Arial;color:var(--accent);letter-spacing:.05em}
@@ -43,7 +43,7 @@ summary:after{content:"";margin:0 5px 5px auto;width:10px;height:10px;flex:none;
 details[open] summary:after{transform:rotate(225deg);margin-bottom:-4px}
 summary:hover{color:var(--accent)}
 details p:not(:last-child){margin-bottom:14px}
-details p{margin:0 28px 28px 37px;color:#525651;max-width:520px}
+details p{margin:0 28px 28px 37px;color:#555D57;max-width:520px}
 #about{background:var(--stone);align-items:start}
 #about p{margin:0;font:clamp(24px,2.3vw,42px)/1.42 Georgia,serif;letter-spacing:-.02em}
 #contact{background:var(--accent);color:white;align-items:center;padding-block:clamp(30px,4vw,62px)}
@@ -53,7 +53,7 @@ details p{margin:0 28px 28px 37px;color:#525651;max-width:520px}
 .call,footer .top{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 20px;border-radius:5px;transition:background .2s}
 .call{background:var(--paper);color:var(--accent);font-size:16px;font-weight:600;letter-spacing:.03em}
 .call:hover{background:#e3efe8}
-footer{flex-wrap:wrap;padding-block:24px;gap:20px;font-size:12px;color:#505953}
+footer{flex-wrap:wrap;padding-block:24px;gap:20px;font-size:12px;color:#555D57}
 footer .logo{width:135px}
 footer .top{border:1px solid #a1aea6;color:var(--accent);font-weight:600}
 footer .top:hover{background:#e7ede8;text-decoration:none}
@@ -97,7 +97,7 @@ section{display:block;padding-block:55px}summary{gap:10px;font-size:clamp(19px,5
 }
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 #gallery{align-items:center;border-top:1px solid var(--stone)}
-#gallery p{max-width:355px;color:#51564f;font-size:18px}
+#gallery p{max-width:355px;color:#555D57;font-size:18px}
 figure{margin:0;min-width:0}
 .photos{position:relative;aspect-ratio:15/16;touch-action:pan-y pinch-zoom;background:var(--stone);overflow:hidden}
 .photos img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .8s;filter:contrast(1.06) saturate(.92) sepia(.055)}
@@ -109,7 +109,7 @@ figure{margin:0;min-width:0}
 .photos .active{opacity:1}
 figcaption{display:flex;justify-content:center;gap:5px;align-items:center;padding-top:12px;color:var(--accent);font-size:14px}
 
-figcaption button{display:grid;place-items:center;width:46px;height:46px;border:1px solid #b6bcb6;border-radius:50%;color:inherit;background:none;cursor:pointer;padding:0}
+figcaption button{display:grid;place-items:center;width:46px;height:46px;border:1px solid var(--champagne);border-radius:50%;color:inherit;background:none;cursor:pointer;padding:0}
 figcaption button:hover{background:var(--accent);color:white}
 @media(min-width:761px) and (max-width:1080px){
  header{padding-inline:3vw}header .logo{width:145px}nav{gap:1.6vw;font-size:14px}
@@ -150,7 +150,7 @@ figcaption button:hover{background:var(--accent);color:white}
 }
 
 .service-card,.principles article{padding:clamp(20px,2.4vw,40px);border:1px solid #19463a26;border-radius:6px;background:var(--paper)}
-.service-card{background:#f0f1ec;margin:0 0 24px}
+.service-card{background:#EEE9DE;margin:0 0 24px}
 .service-card p{margin:0;max-width:65ch}
 #about{row-gap:clamp(32px,4vw,72px)}
 .principles{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,2vw,32px)}
@@ -167,11 +167,11 @@ figcaption button:hover{background:var(--accent);color:white}
 .gallery-dialog-head h2{font-size:clamp(30px,4vw,48px);margin:8px 0 0}
 .gallery-close,.image-close{display:grid;place-items:center;width:44px;height:44px;border:1px solid #b8bdb6;border-radius:50%;background:transparent;color:var(--accent);font:300 30px/1 Arial;cursor:pointer;flex:none}
 .gallery-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,2vw,24px)}
-.gallery-tile{position:relative;display:block;padding:9px;border:1px solid #d7d4ca;background:#fff;box-shadow:0 5px 18px #27251b12;cursor:zoom-in;text-align:left;transition:transform .25s,box-shadow .25s}
+.gallery-tile{position:relative;display:block;padding:9px;border:1px solid #D8CCB8;background:#FBF8F1;box-shadow:0 5px 18px #27251b12;cursor:zoom-in;text-align:left;transition:transform .25s,box-shadow .25s}
 .gallery-tile:hover{transform:translateY(-4px);box-shadow:0 12px 26px #27251b20}
 .gallery-tile img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
 .gallery-tile span{display:block;padding:10px 4px 3px;color:var(--accent);font:600 12px Arial,sans-serif;letter-spacing:.04em}
-.image-dialog{width:min(1100px,calc(100% - 28px));max-width:none;max-height:92vh;overflow:visible;padding:18px;background:#f8f6f0}
+.image-dialog{width:min(1100px,calc(100% - 28px));max-width:none;max-height:92vh;overflow:visible;padding:18px;background:#F5F2E9}
 .image-dialog img{display:block;width:100%;max-height:calc(92vh - 100px);object-fit:contain}
 .image-dialog p{margin:10px 4px 0;color:var(--accent);font:14px Arial,sans-serif}
 .image-close{position:absolute;right:8px;top:8px;z-index:2;background:#faf9f6eF}
