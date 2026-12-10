@@ -211,15 +211,23 @@ figcaption button:hover{background:var(--accent);color:white}
  .hero>small{padding:8px 14px;gap:8px;font-size:9px;letter-spacing:.17em}
 }
 .hero .hero-scene{max-width:none;pointer-events:none;overflow:hidden}
-.hero-scene img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 30%;opacity:0;transition:opacity 1s ease}
-.hero-scene img.shown{opacity:1}
+.hero-scene img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 30%;pointer-events:none}
+.hero-scene img.shown{animation:reveal-photo 1.25s cubic-bezier(.22,.61,.36,1) both}
+@keyframes reveal-photo{from{clip-path:inset(0 100% 0 0);transform:translateX(-2%) scale(1.065)}to{clip-path:inset(0);transform:none}}
+.hero-scene:after{z-index:1}
+.hero{touch-action:pan-y pinch-zoom}
+.slide-controls button{padding:0;display:grid;place-items:center}
+.gallery-dialog{max-height:min(91dvh,900px);overscroll-behavior:contain}
+.image-dialog{max-height:92dvh;overflow:auto;overscroll-behavior:contain}
+.image-dialog img{max-height:calc(92dvh - 104px)}
+html:has(dialog[open]){overflow:hidden}
 .hero-scene:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0b1b19b5,transparent 78%)}
 .hero .slide-controls{position:absolute;right:var(--edge);bottom:22px;display:flex;gap:3px;background:#10251fc9;border-radius:30px;padding:2px}
 .hero .slide-controls[hidden]{display:none}
 .slide-controls button{cursor:pointer;background:transparent;border:0;color:white;font:20px Arial;width:44px;height:44px;border-radius:50%}
 .slide-controls button:hover,.slide-controls button:focus-visible{background:#ffffff32}
 @media(max-width:760px){.hero-scene:after{background:linear-gradient(180deg,transparent 54%,rgba(16,37,31,.16) 66%,rgba(16,37,31,.85) 87%,#10251f 100%)}.hero .slide-controls{top:12px;bottom:auto;right:12px}}
-@media(prefers-reduced-motion:reduce){.hero-scene img{transition:none}}
+@media(prefers-reduced-motion:reduce){.hero-scene img.shown{animation:none}}
 </style></head>
 <body id="home"><header>
 <a href="#home"><img class="logo" src="oyako.svg" alt="Oyako Works Limited"></a>
@@ -284,7 +292,7 @@ figcaption button:hover{background:var(--accent);color:white}
 <button aria-label="Pause slideshow">Ⅱ</button>
 <button aria-label="Next image"><svg viewBox="0 0 24 24"><path d="M3 12H21M13 4L21 12L13 20"/></svg></button>
 </figcaption></figure></section>
-<dialog id="gallery-dialog" class="gallery-dialog" aria-labelledby="gallery-dialog-title"><div class="gallery-dialog-head"><div><small>Selected work</small><h2 id="gallery-dialog-title">The project gallery</h2></div><button class="gallery-close" type="button" aria-label="Close gallery">×</button></div><div class="gallery-grid"><button class="gallery-tile" type="button" data-image="oyako-evening.webp" data-alt="Evening exterior view"><img src="oyako-evening.webp" alt="Evening exterior view" loading="lazy"><span>View photograph</span></button><button class="gallery-tile" type="button" data-image="construction.webp" data-alt="Scaffolding around a building under construction"><img src="construction.webp" alt="Scaffolding around a building under construction" loading="lazy"><span>View photograph</span></button><button class="gallery-tile" type="button" data-image="oyako-residence.webp" data-alt="Completed exterior with black balcony railings and a paved courtyard"><img src="oyako-residence.webp" alt="Completed exterior with black balcony railings and a paved courtyard" loading="lazy"><span>View image</span></button><button class="gallery-tile" type="button" data-image="hillside-building.webp" data-alt="Scaffolded building with hillside homes in the distance"><img src="hillside-building.webp" alt="Scaffolded building with hillside homes in the distance" loading="lazy"><span>View image</span></button><button class="gallery-tile" type="button" data-image="site-preparation.webp" data-alt="Site preparation on a hillside with a red tipper truck"><img src="site-preparation.webp" alt="Site preparation on a hillside with a red tipper truck" loading="lazy"><span>View image</span></button><button class="gallery-tile" type="button" data-image="exterior-plastering.webp" data-alt="Workers plastering the exterior beneath a tiled roof"><img src="exterior-plastering.webp" alt="Workers plastering the exterior beneath a tiled roof" loading="lazy"><span>View image</span></button><button class="gallery-tile" type="button" data-image="courtyard.webp" data-alt="Scaffolding along two wings of the building"><img src="courtyard.webp" alt="Scaffolding along two wings of the building" loading="lazy"><span>View image</span></button><button class="gallery-tile" type="button" data-image="earthworks.webp" data-alt="Excavator and tipper truck at work on site"><img src="earthworks.webp" alt="Excavator and tipper truck at work on site" loading="lazy"><span>View image</span></button><button class="gallery-tile" type="button" data-image="front-elevation.webp" data-alt="Front elevation with window grilles and timber scaffolding"><img src="front-elevation.webp" alt="Front elevation with window grilles and timber scaffolding" loading="lazy"><span>View image</span></button><button class="gallery-tile" type="button" data-image="roofline.webp" data-alt="Terracotta roof tiles above exposed brickwork"><img src="roofline.webp" alt="Terracotta roof tiles above exposed brickwork" loading="lazy"><span>View image</span></button></div></dialog><dialog id="image-dialog" class="image-dialog" aria-label="Expanded project photograph"><button class="image-close" type="button" aria-label="Close image">×</button><img id="expanded-image" alt=""><p id="expanded-caption"></p></dialog>
+<dialog id="gallery-dialog" class="gallery-dialog" aria-labelledby="gallery-dialog-title"><div class="gallery-dialog-head"><div><small>Selected work</small><h2 id="gallery-dialog-title">The project gallery</h2></div><button class="gallery-close" type="button" aria-label="Close gallery">×</button></div><div class="gallery-grid"><button class="gallery-tile" type="button" data-hero data-image="oyako-evening.webp" data-alt="Evening exterior view"><img src="oyako-evening.webp" alt="Evening exterior view" loading="lazy"><span>View photograph</span></button><button class="gallery-tile" type="button" data-image="construction.webp" data-alt="Scaffolding around a building under construction"><img src="construction.webp" alt="Scaffolding around a building under construction" loading="lazy"><span>View photograph</span></button><button class="gallery-tile" type="button" data-image="oyako-residence.webp" data-alt="Completed exterior with black balcony railings and a paved courtyard"><img src="oyako-residence.webp" alt="Completed exterior with black balcony railings and a paved courtyard" loading="lazy"><span>View image</span></button><button class="gallery-tile" type="button" data-image="hillside-building.webp" data-alt="Scaffolded building with hillside homes in the distance"><img src="hillside-building.webp" alt="Scaffolded building with hillside homes in the distance" loading="lazy"><span>View image</span></button><button class="gallery-tile" type="button" data-image="site-preparation.webp" data-alt="Site preparation on a hillside with a red tipper truck"><img src="site-preparation.webp" alt="Site preparation on a hillside with a red tipper truck" loading="lazy"><span>View image</span></button><button class="gallery-tile" type="button" data-image="exterior-plastering.webp" data-alt="Workers plastering the exterior beneath a tiled roof"><img src="exterior-plastering.webp" alt="Workers plastering the exterior beneath a tiled roof" loading="lazy"><span>View image</span></button><button class="gallery-tile" type="button" data-image="courtyard.webp" data-alt="Scaffolding along two wings of the building"><img src="courtyard.webp" alt="Scaffolding along two wings of the building" loading="lazy"><span>View image</span></button><button class="gallery-tile" type="button" data-image="earthworks.webp" data-alt="Excavator and tipper truck at work on site"><img src="earthworks.webp" alt="Excavator and tipper truck at work on site" loading="lazy"><span>View image</span></button><button class="gallery-tile" type="button" data-image="front-elevation.webp" data-alt="Front elevation with window grilles and timber scaffolding"><img src="front-elevation.webp" alt="Front elevation with window grilles and timber scaffolding" loading="lazy"><span>View image</span></button><button class="gallery-tile" type="button" data-image="roofline.webp" data-alt="Terracotta roof tiles above exposed brickwork"><img src="roofline.webp" alt="Terracotta roof tiles above exposed brickwork" loading="lazy"><span>View image</span></button></div></dialog><dialog id="image-dialog" class="image-dialog" aria-label="Expanded project photograph"><button class="image-close" type="button" aria-label="Close image">×</button><img id="expanded-image" alt=""><p id="expanded-caption"></p></dialog>
 <section id="about"><div><small>About us</small><h2>Oyako Works <br>Limited</h2></div><p><span class="wide-copy">A decision to buy land often leads to questions about building costs, rental demand and who will look after the property. At Oyako Works, you can discuss all three with the same team.</span><span class="short-copy">Our team helps you assess building costs, understand rental demand and manage your property.</span></p>
 <div class="principles">
 <article><h3>Our Mission</h3><p>To exceed our clients’ expectations on every project through careful budgeting and exceptional workmanship, from the foundations to the final coat of paint.</p></article>
@@ -302,13 +310,13 @@ const heroMotion=matchMedia('(prefers-reduced-motion: reduce)')
  const scene=hero.querySelector('.hero-scene')
  const controls=hero.querySelector('.slide-controls')
  const [prev,toggle,next]=controls.querySelectorAll('button')
- const photos=[...new Set(Array.from(document.querySelectorAll('.gallery-tile'),tile=>tile.dataset.image))]
+ const photos=[...new Set(Array.from(document.querySelectorAll('.gallery-tile[data-hero]'),tile=>tile.dataset.image))]
  let index=0,playing=!heroMotion.matches,timer,request=0
  function schedule(){
    clearTimeout(timer)
    toggle.textContent=playing?'Ⅱ':'▶'
    toggle.setAttribute('aria-label',playing?'Pause slideshow':'Play slideshow')
-   if(playing&&!document.hidden) timer=setTimeout(()=>step(1),6500)
+   if(photos.length>1&&playing&&!document.hidden) timer=setTimeout(()=>step(1),6500)
  }
  function step(delta){
    const token=++request
@@ -321,10 +329,10 @@ const heroMotion=matchMedia('(prefers-reduced-motion: reduce)')
      scene.append(img)
      void img.offsetWidth
      img.classList.add('shown')
-     if(old){old.classList.remove('shown');setTimeout(()=>old.remove(),1100)}
+     if(old)setTimeout(()=>old.remove(),heroMotion.matches?0:1300)
    }
-   if(index===0){scene.querySelectorAll('img').forEach(el=>{el.classList.remove('shown');setTimeout(()=>el.remove(),1100)})}
-   else img.src=photos[index]
+   if(index===0)img.style.objectPosition=matchMedia('(max-width:760px)').matches?'right top':'center top'
+   img.src=photos[index]
    schedule()
  }
  prev.onclick=()=>step(-1)
@@ -332,8 +340,20 @@ const heroMotion=matchMedia('(prefers-reduced-motion: reduce)')
  toggle.onclick=()=>{playing=!playing;schedule()}
  document.addEventListener('visibilitychange',schedule)
  heroMotion.addEventListener('change',()=>{playing=!heroMotion.matches;schedule()})
- controls.hidden=false
- schedule()
+ if(photos.length>1){
+   let start=null
+   hero.addEventListener('touchstart',e=>{start=e.touches.length===1&&!e.target.closest('button,a')?e.touches[0]:null},{passive:true})
+   hero.addEventListener('touchcancel',()=>{start=null;resetHero()},{passive:true})
+   hero.addEventListener('touchmove',e=>{if(e.touches.length>1)start=null},{passive:true})
+   hero.addEventListener('touchend',e=>{
+     if(!start)return
+     const dx=e.changedTouches[0].clientX-start.clientX,dy=e.changedTouches[0].clientY-start.clientY
+     start=null
+     if(Math.abs(dx)>45&&Math.abs(dx)>1.5*Math.abs(dy))step(dx<0?1:-1)
+   },{passive:true})
+   controls.hidden=false
+   schedule()
+ }
 }
 function moveHero(x,y){
  const rect=hero.getBoundingClientRect()
