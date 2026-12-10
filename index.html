@@ -55,8 +55,11 @@ button{display:none}
 body{font-size:15px}
 header{padding:10px 3vw 10px 4vw;gap:4px}
 header .logo{width:clamp(102px,29vw,145px)}
-.actions{margin-left:auto;gap:6px}
-.btn{min-width:44px;min-height:44px;font-size:13px;gap:5px;padding:0 9px}
+.actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));flex:1;max-width:234px;gap:6px;margin-left:auto;align-items:stretch}
+.actions .btn{min-width:44px;min-height:44px;background:var(--accent);border:0;color:white;border-radius:5px;font:500 13px/1.25 Arial,sans-serif;gap:5px;padding:0 3px}
+.actions .btn svg{order:-1;width:18px;height:18px;flex:none}
+.actions .btn:not(.wa) svg{stroke-width:1.9;stroke-linejoin:round}
+.actions .btn:is(:hover,:active){background:#102f27}
 header button{display:block;background:none;color:inherit;border:none;font-size:21px;padding:0;width:44px;height:44px;cursor:pointer;flex:none}
 h2{font-size:clamp(30px,7.7vw,38px);margin:10px 0 18px}
 #about p{font-size:clamp(19px,4.9vw,22px)}
@@ -103,8 +106,17 @@ figcaption button:hover{background:var(--accent);color:white}
  header{padding-inline:3vw}header .logo{width:145px}nav{gap:1.6vw;font-size:14px}
  .btn{padding-inline:11px;gap:6px}
 }
-@media(max-width:419px){.btn{padding-inline:7px}.btn:not(.wa) svg{display:none}}
-@media(max-width:359px){.btn span{display:none}.btn:not(.wa) svg{display:block}.actions{gap:5px}header .logo{max-width:32vw}}
+@media(max-width:389px){
+ header .logo{width:28vw}
+ .actions .btn{font-size:12px;gap:4px}
+ .actions .btn svg{width:17px;height:17px}
+}
+@media(max-width:359px){
+ .actions{max-width:104px}
+ .actions .btn span{display:none}
+ .actions .btn svg{width:21px;height:21px}
+ header .logo{width:35vw}
+}
 @media(max-width:760px){nav{gap:20px}figure{margin-top:26px}#gallery p{font-size:15px}}
 @media(prefers-reduced-motion:reduce){.photos img{transition:none}}
 </style></head>
