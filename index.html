@@ -35,6 +35,7 @@ summary:before{content:attr(data-num);font:13px Arial;color:var(--accent);letter
 summary:after{content:"";margin:0 5px 5px auto;width:10px;height:10px;flex:none;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg)}
 details[open] summary:after{transform:rotate(225deg);margin-bottom:-4px}
 summary:hover{color:var(--accent)}
+details p:not(:last-child){margin-bottom:14px}
 details p{margin:0 28px 28px 37px;color:#525651;max-width:520px}
 #about{background:var(--stone);align-items:start}
 #about p{margin:0;font:clamp(24px,2.3vw,42px)/1.42 Georgia,serif;letter-spacing:-.02em}
@@ -56,19 +57,21 @@ section{display:block;padding-block:55px}summary{gap:14px}details p{margin-left:
 #gallery{align-items:center;border-top:1px solid var(--stone)}
 #gallery p{max-width:355px;color:#51564f;font-size:18px}
 figure{margin:0;min-width:0}
-.photos{position:relative;aspect-ratio:1.24;touch-action:pan-y pinch-zoom;background:var(--stone)}
-.photos div{position:absolute;inset:0;opacity:0;background:url(gallery.webp) 0 0/201% auto;transition:opacity .8s}
-.photos div:nth-child(2){background-position:100% 0}
-.photos div:nth-child(3){background-position:0 100%}
-.photos div:nth-child(4){background-position:100% 100%}
+.photos{position:relative;aspect-ratio:15/16;touch-action:pan-y pinch-zoom;background:var(--stone);overflow:hidden}
+.photos img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .8s;filter:contrast(1.06) saturate(.92) sepia(.055)}
+.photos img:nth-child(1){object-position:50% top;transform:scale(1.035);transform-origin:40% top}
+.photos img:nth-child(2){object-position:50% 20%}
+.photos img:nth-child(3){object-position:81% center}
+.photos img:nth-child(4){object-position:98% center}
+.photos:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,transparent 65%,#1a150e38)}
 .photos .active{opacity:1}
 figcaption{display:flex;gap:5px;align-items:center;padding-top:12px;color:var(--accent);font-size:14px}
 figcaption span{margin-right:auto;letter-spacing:.1em}
 figcaption button{display:grid;place-items:center;width:46px;height:46px;border:1px solid #b6bcb6;border-radius:50%;color:inherit;background:none;cursor:pointer;padding:0}
 figcaption button:hover{background:var(--accent);color:white}
 @media(max-width:970px){nav{gap:1.5vw;font-size:14px}}
-@media(max-width:760px){nav{gap:20px}figure{margin-top:26px}.photos{aspect-ratio:1}#gallery p{font-size:16px}}
-@media(prefers-reduced-motion:reduce){.photos div{transition:none}}
+@media(max-width:760px){nav{gap:20px}figure{margin-top:26px}#gallery p{font-size:16px}}
+@media(prefers-reduced-motion:reduce){.photos img{transition:none}}
 </style></head>
 <body id="home"><header>
 <a href="#home"><img class="logo" src="oyako.svg" alt="Oyako Works Limited"></a>
@@ -83,19 +86,32 @@ figcaption button:hover{background:var(--accent);color:white}
 <a class="more" href="#services">Explore our services <svg viewBox="0 0 20 20"><path d="M10 1V18M3 11L10 18 17 11"/></svg></a>
 </div>
 <section id="services"><div><small>What we do</small><h2>Our services</h2></div>
-<div><details open><summary data-num="01">Construction</summary><p>Planning a new build or a renovation? We work with you to define the scope, agree on a budget and oversee construction through to handover.</p></details>
-<details><summary data-num="02">Real Estate</summary><p>We help buyers compare locations, arrange viewings and assess how well a property fits their needs. We also work with owners looking to sell.</p></details>
-<details><summary data-num="03">Property Management</summary><p>We handle day to day communication with tenants, coordinate maintenance and keep owners informed about the condition of their property.</p></details>
-<details><summary data-num="04">Investment Consultancy</summary><p>We help you compare property opportunities by looking at purchase costs, potential rental income, ongoing expenses and risks.</p></details></div></section>
+<div><details open><summary data-num="01">Construction</summary>
+<p>Before work begins, we survey and clear the site, then set out the building according to the plans. We buy and supply materials, hire the tradespeople and supervise the work on site.</p>
+<p>We lay foundations, build in brick or block, and handle roofing and plastering. Our team installs electrical wiring, plumbing and water systems, then fits doors, windows and ceilings and completes the tiling and painting.</p>
+<p>Outside, we build boundary walls, finish compounds and install septic tanks and drainage. We also take on renovations, extensions and repairs.</p>
+</details>
+<details><summary data-num="02">Real Estate</summary>
+<p>We list and market land, houses, apartments and commercial premises. We arrange site visits and inspections, bringing buyers together with sellers and tenants with landlords.</p>
+<p>When you’ve found a property you like, we verify the land title, confirm ownership and review the agreements. We also negotiate the price and prepare the sale agreement.</p>
+</details>
+<details><summary data-num="03">Property Management</summary>
+<p>We find and screen tenants, collect rent and issue receipts. Tenants come to us directly with complaints or repair requests. We also handle tenancy renewals and evictions.</p>
+<p>We arrange repairs, cleaning, security and compound maintenance. We inspect the property, report back to you and keep a record of every payment and expense.</p>
+</details>
+<details><summary data-num="04">Investment Consultancy</summary>
+<p>If you’re looking for land or property, we advise you on where to buy. If you already own a plot, we help you weigh up three options. You could build rental units, sell now or hold the land for future use or sale, a practice known as land banking.</p>
+<p>Our feasibility studies compare the cost of a project with the profit you could expect. We work through the budget, timeline and risks with you and introduce you to surveyors, lawyers, architects and funders as needed.</p>
+</details></div></section>
 <section id="gallery" aria-labelledby="gallery-title">
-<div><small>Gallery</small><h2 id="gallery-title">Design inspiration</h2>
-<p>Explore ideas for your next property, from the way sunlight enters a room to the finishes on a staircase.</p></div>
-<figure aria-label="Architectural concepts" aria-roledescription="slideshow">
+<div><small>Gallery</small><h2 id="gallery-title">Our projects</h2>
+<p>Take a closer look at our work, from preparing a site and putting up scaffolding to the final exterior finishes.</p></div>
+<figure aria-label="Oyako Works project photos" aria-roledescription="slideshow">
 <div class="photos">
-<div class="active" role="img" aria-label="A shaded entrance to a two storey home"></div>
-<div role="img" aria-hidden="true" aria-label="A living room opening onto a courtyard"></div>
-<div role="img" aria-hidden="true" aria-label="Apartments with balconies overlooking a hillside"></div>
-<div role="img" aria-hidden="true" aria-label="Curved staircase alongside a brick wall"></div>
+<img class="active" src="construction.webp" alt="Scaffolding around a building under construction" draggable="false">
+<img src="oyako-residence.webp" aria-hidden="true" alt="Completed exterior with black balcony railings and a paved courtyard" draggable="false">
+<img src="site-preparation.webp" aria-hidden="true" alt="Site preparation on a hillside with a red tipper truck" draggable="false">
+<img src="earthworks.webp" aria-hidden="true" alt="Excavator and tipper truck at work on site" draggable="false">
 </div>
 <figcaption><span>01 / 04</span>
 <button aria-label="Previous image"><svg viewBox="0 0 24 24"><path d="M21 12H3M11 4L3 12L11 20"/></svg></button>
@@ -117,18 +133,18 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&n.classList.contain
 const photos=document.querySelector('.photos'),slides=photos.children
 const [prev,play,next]=document.querySelectorAll('figcaption button')
 const count=document.querySelector('figcaption span')
-let pos=0,timer,playing=!matchMedia('(prefers-reduced-motion: reduce)').matches
+let inView=false,pos=0,timer,playing=!matchMedia('(prefers-reduced-motion: reduce)').matches
 function show(step){
  pos=(pos+step+slides.length)%slides.length
  Array.from(slides).forEach((slide,i)=>{
   slide.classList.toggle('active',pos===i)
   slide.setAttribute('aria-hidden',String(i!==pos))
  })
- count.textContent=String(pos+1).padStart(2,'0')+' / 04'
+ count.textContent=String(pos+1).padStart(2,'0')+' / '+String(slides.length).padStart(2,'0')
 }
 function schedule(){
  clearInterval(timer)
- if(playing&&!document.hidden)timer=setInterval(()=>show(1),5500)
+ if(inView&&playing&&!document.hidden)timer=setInterval(()=>show(1),5500)
  play.textContent=playing?'Ⅱ':'▶'
  play.setAttribute('aria-label',playing?'Pause slideshow':'Play slideshow')
 }
@@ -145,5 +161,12 @@ photos.ontouchend=e=>{
  origin=null
 }
 document.addEventListener('visibilitychange',schedule)
+if('IntersectionObserver' in window){
+ new IntersectionObserver(([entry])=>{
+  inView=entry.intersectionRatio>=.25
+  if(!entry.isIntersecting&&playing)show(-pos)
+  schedule()
+ },{threshold:[0,.25]}).observe(photos)
+}else{inView=true}
 schedule()
 </script></body></html>
