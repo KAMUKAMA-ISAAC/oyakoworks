@@ -237,15 +237,34 @@ body img[src="featured/skyline.webp"]{object-position:54% 42%}
 body img[src="featured/sunset.webp"]{object-position:50% 42%}
 body img[src="featured/consultancy.webp"]{object-position:50% 50%}
 body img[src="featured/advice.webp"]{object-position:50% 50%}
-.hero-scene img[src^="featured/"]{background:#10251f}
 :is(.gallery-tile,.photos) img:is([src$="/advice.webp"],[src$="/consultancy.webp"]){object-fit:contain;background:#f8f6ef}
 @media(min-width:761px){
  .hero-scene:after{background:linear-gradient(90deg,rgba(8,26,22,.84),rgba(8,26,22,.58) 39%,transparent 72%)}
- .hero-scene img:is([src="featured/a-frame.webp"],[src="featured/gable.webp"],[src="featured/scaffold.webp"],[src="featured/apartments.webp"],[src="featured/structure.webp"],[src="featured/consultancy.webp"],[src="featured/advice.webp"]){box-sizing:border-box;padding:5% 6% 6% 55%;object-fit:contain;object-position:center}
 }
 @media(max-width:760px){
  .hero h1{font-size:clamp(28px,7.2vw,36px)}
- .hero-scene img:is([src$="/advice.webp"],[src$="/consultancy.webp"]){box-sizing:border-box;padding:64px 5% 16%;object-fit:contain;object-position:center}
+}
+
+.contact-actions{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:12px 20px}
+.contact-email{color:inherit;font-size:15px;text-underline-offset:4px;overflow-wrap:anywhere}
+.contact-email:hover{text-decoration-thickness:2px}
+.contact-email:focus-visible{outline:2px solid currentColor;outline-offset:5px}
+
+.hero-scene img[src^="featured/"]{background:#10251f;object-fit:contain;object-position:center}
+.photos img[src^="featured/"]{filter:none;background:#152b24}
+.photos img:is([src$="/skyline.webp"],[src$="/crane.webp"],[src$="/site.webp"],[src$="/plans.webp"]){
+ object-fit:contain;object-position:center
+}
+@media(min-width:761px){
+ .hero-scene img[src^="featured/"]{
+  box-sizing:border-box;
+  padding:clamp(26px,4vw,56px) max(6%,calc((55% - 850px) / 2)) clamp(26px,4vw,56px) 46%;
+ }
+}
+@media(max-width:760px){
+ .contact-actions{justify-content:flex-start}
+ .hero-scene img[src^="featured/"]{padding:12px 0 24px;box-sizing:border-box}
+ .hero-scene img:is([src$="/advice.webp"],[src$="/consultancy.webp"]){padding:14px 6% 34px}
 }
 </style></head>
 <body id="home"><header>
@@ -329,7 +348,10 @@ body img[src="featured/advice.webp"]{object-position:50% 50%}
 <article><h3>Our Vision</h3><p>To build places that people will be proud to own for generations.</p></article>
 </div></section>
 <section id="contact"><div><small>Contact us</small><h2>Talk to our team</h2></div>
-<div><a class="call" href="tel:+256700168555" aria-label="Call Oyako Works on 0700168555">0700168555</a></div></section>
+<div class="contact-actions">
+<a class="call" href="tel:+256700168555" aria-label="Call Oyako Works on 0700168555">0700168555</a>
+<a class="contact-email" href="mailto:info@oyakoworks.com">info@oyakoworks.com</a>
+</div></section>
 </main>
 <footer><img class="logo" src="oyako.svg" alt="Oyako Works Limited"><a class="top" href="#home">Back to top</a>
 <div class="credits"><span>© Oyako Works Limited</span><span>Designed by <a href="mailto:kamukamaisaac497@gmail.com">kamukamaisaac497@gmail.com</a></span></div></footer>
