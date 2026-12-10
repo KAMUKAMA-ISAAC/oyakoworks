@@ -45,11 +45,19 @@ details p:not(:last-child){margin-bottom:14px}
 details p{margin:0 28px 28px 37px;color:#525651;max-width:520px}
 #about{background:var(--stone);align-items:start}
 #about p{margin:0;font:clamp(24px,2.3vw,42px)/1.42 Georgia,serif;letter-spacing:-.02em}
-#contact{background:var(--accent);color:white;align-items:center}
-#contact small{color:white}
-#contact a{font-size:clamp(24px,3vw,54px);border-bottom:1px solid #fff8;padding-bottom:8px}
-#contact svg{width:27px;height:27px}
-footer{font-size:13px;padding-block:34px}
+#contact{background:var(--accent);color:white;align-items:center;padding-block:clamp(30px,4vw,62px)}
+#contact small{color:white;font-size:10px}
+#contact h2{font-size:clamp(27px,3vw,44px);margin:10px 0 0;letter-spacing:-.035em}
+#contact div:last-child{text-align:right}
+.call,footer .top{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 20px;border-radius:5px;transition:background .2s}
+.call{background:var(--paper);color:var(--accent);font-size:16px;font-weight:600;letter-spacing:.03em}
+.call:hover{background:#e3efe8}
+footer{flex-wrap:wrap;padding-block:24px;gap:20px;font-size:12px;color:#505953}
+footer .logo{width:135px}
+footer .top{border:1px solid #a1aea6;color:var(--accent);font-weight:600}
+footer .top:hover{background:#e7ede8;text-decoration:none}
+.credits{width:100%;border-top:1px solid var(--stone);padding-top:16px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;overflow-wrap:anywhere}
+.credits a{color:var(--accent)}
 button{display:none}
 @media(max-width:760px){
 body{font-size:15px}
@@ -63,7 +71,7 @@ header .logo{width:clamp(102px,29vw,145px)}
 header button{display:block;background:none;color:inherit;border:none;font-size:21px;padding:0;width:44px;height:44px;cursor:pointer;flex:none}
 h2{font-size:clamp(30px,7.7vw,38px);margin:10px 0 18px}
 #about p{font-size:clamp(19px,4.9vw,22px)}
-#contact a{font-size:clamp(21px,5.5vw,24px)}
+#contact div:last-child{text-align:left;margin-top:20px}.call{font-size:15px}
 section{scroll-margin-top:64px}
 nav{display:none;position:absolute;inset:100% 0 auto;background:var(--paper);padding:18px var(--edge) 30px;gap:22px;align-items:start;flex-direction:column}
 nav.open{display:flex}
@@ -84,7 +92,7 @@ nav.open{display:flex}
 .hero .more{min-height:46px;padding:11px 21px;font-size:14px;margin-top:4px}
 .hero p{color:#e5ebe7}
 h1{font-size:clamp(34px,9vw,48px);margin:14px 0}.hero p{font-size:15px;max-width:345px;margin-bottom:16px}small{font-size:10px}
-section{display:block;padding-block:55px}summary{gap:10px;font-size:clamp(19px,5vw,22px);padding:18px 0}details p{margin-inline:0}footer{flex-wrap:wrap;gap:16px}footer .logo{display:none}
+section{display:block;padding-block:55px}summary{gap:10px;font-size:clamp(19px,5vw,22px);padding:18px 0}details p{margin-inline:0}footer{gap:16px;font-size:11.5px}footer .logo{width:115px}footer .top{padding:0 13px}.credits{flex-direction:column}
 }
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 #gallery{align-items:center;border-top:1px solid var(--stone)}
@@ -136,7 +144,7 @@ figcaption button:hover{background:var(--accent);color:white}
 <a class="more" href="#services">Explore our services</a>
 </div>
 <section id="services"><div><small>What we do</small><h2>Our services</h2></div>
-<div><details open><summary data-num="01">Construction</summary>
+<div><details><summary data-num="01">Construction</summary>
 <p>Before work begins, we survey and clear the site, then set out the building according to the plans. We buy and supply materials, hire the tradespeople and supervise the work on site.</p>
 <p>We lay foundations, build in brick or block, and handle roofing and plastering. Our team installs electrical wiring, plumbing and water systems, then fits doors, windows and ceilings and completes the tiling and painting.</p>
 <p>Outside, we build boundary walls, finish compounds and install septic tanks and drainage. We also take on renovations, extensions and repairs.</p>
@@ -170,9 +178,10 @@ figcaption button:hover{background:var(--accent);color:white}
 </figcaption></figure></section>
 <section id="about"><div><small>About us</small><h2>Oyako Works<br>Limited</h2></div><p>A decision to buy land often leads to questions about building costs, rental demand and who will look after the property. At Oyako Works, you can discuss all three with the same team.</p></section>
 <section id="contact"><div><small>Contact us</small><h2>Talk to our team</h2></div>
-<div>Call Oyako Works Limited<a class="row" href="tel:+256704353824">+256 704 353 824<svg viewBox="0 0 20 20"><path d="M3 17 16 4M4 4H16V16"/></svg></a></div></section>
+<div><a class="call" href="tel:+256704353824" aria-label="Call Oyako Works on +256 704 353 824">+256 704 353 824</a></div></section>
 </main>
-<footer><img class="logo" src="oyako.svg" alt="Oyako Works Limited"><span>© Oyako Works Limited</span><a href="#home">Back to top ↑</a></footer>
+<footer><img class="logo" src="oyako.svg" alt="Oyako Works Limited"><a class="top" href="#home">Back to top</a>
+<div class="credits"><span>© Oyako Works Limited</span><span>Designed by <a href="mailto:kamukamaisaac497@gmail.com">kamukamaisaac497@gmail.com</a></span></div></footer>
 <script>
 const b=document.querySelector('header button'),n=document.querySelector('nav')
 function toggle(active){n.classList.toggle('open',active);b.setAttribute('aria-expanded',active);b.textContent=active?'×':'☰'}
