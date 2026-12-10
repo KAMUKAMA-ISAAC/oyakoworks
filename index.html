@@ -22,7 +22,6 @@ svg{width:18px;height:18px;stroke:currentColor;stroke-width:1.5;fill:none}
 h1,h2{font:400 clamp(60px,6.6vw,118px)/1.01 Georgia,serif;letter-spacing:-.05em;margin:24px 0}
 h2{font-size:clamp(40px,4.3vw,84px);margin-top:14px}
 small{display:flex;align-items:center;gap:15px;text-transform:uppercase;letter-spacing:.19em;font:bold 11px/1.6 Arial,sans-serif;letter-spacing:.18em}
-small:before{content:"";width:35px;height:1px;background:currentColor}
 .hero p{margin:0 0 34px;max-width:435px;font-size:18px;line-height:1.55}
 .more{display:flex;align-items:center;gap:25px;border-bottom:1px solid #fffc;padding:0 0 8px}
 .more:hover svg{transform:translateY(4px)}
@@ -33,8 +32,8 @@ details:last-child{border-bottom:1px solid #babbb4}
 summary{padding:22px 0;cursor:pointer;font:400 clamp(23px,2.1vw,44px)/1.2 Georgia,serif;letter-spacing:-.03em;gap:20px}
 summary::-webkit-details-marker{display:none}
 summary:before{content:attr(data-num);font:13px Arial;color:var(--accent);letter-spacing:.05em}
-summary:after{content:"+";margin-left:auto;font:26px Arial}
-details[open] summary:after{content:"−"}
+summary:after{content:"";margin:0 5px 5px auto;width:10px;height:10px;flex:none;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg)}
+details[open] summary:after{transform:rotate(225deg);margin-bottom:-4px}
 summary:hover{color:var(--accent)}
 details p{margin:0 28px 28px 37px;color:#525651;max-width:520px}
 #about{background:var(--stone);align-items:start}
@@ -54,10 +53,26 @@ h1{font-size:clamp(42px,10.7vw,68px)}.hero p{font-size:16px;max-width:335px}smal
 section{display:block;padding-block:55px}summary{gap:14px}details p{margin-left:0}footer{flex-wrap:wrap;gap:16px}footer .logo{display:none}
 }
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+#gallery{align-items:center;border-top:1px solid var(--stone)}
+#gallery p{max-width:355px;color:#51564f;font-size:18px}
+figure{margin:0;min-width:0}
+.photos{position:relative;aspect-ratio:1.24;touch-action:pan-y pinch-zoom;background:var(--stone)}
+.photos div{position:absolute;inset:0;opacity:0;background:url(gallery.webp) 0 0/201% auto;transition:opacity .8s}
+.photos div:nth-child(2){background-position:100% 0}
+.photos div:nth-child(3){background-position:0 100%}
+.photos div:nth-child(4){background-position:100% 100%}
+.photos .active{opacity:1}
+figcaption{display:flex;gap:5px;align-items:center;padding-top:12px;color:var(--accent);font-size:14px}
+figcaption span{margin-right:auto;letter-spacing:.1em}
+figcaption button{display:grid;place-items:center;width:46px;height:46px;border:1px solid #b6bcb6;border-radius:50%;color:inherit;background:none;cursor:pointer;padding:0}
+figcaption button:hover{background:var(--accent);color:white}
+@media(max-width:970px){nav{gap:1.5vw;font-size:14px}}
+@media(max-width:760px){nav{gap:20px}figure{margin-top:26px}.photos{aspect-ratio:1}#gallery p{font-size:16px}}
+@media(prefers-reduced-motion:reduce){.photos div{transition:none}}
 </style></head>
 <body id="home"><header>
 <a href="#home"><img class="logo" src="oyako.svg" alt="Oyako Works Limited"></a>
-<nav id="menu"><a href="#home">Home</a><a href="#services">Services</a><a href="#about">About us</a><a href="#contact">Contact us</a></nav>
+<nav id="menu"><a href="#home">Home</a><a href="#services">Services</a><a href="#gallery">Gallery</a><a href="#about">About us</a><a href="#contact">Contact us</a></nav>
 <a class="btn" href="tel:+256704353824">Call us <svg viewBox="0 0 24 24"><path d="M7 3H4Q2 3 3 8Q6 19 17 21Q21 22 21 19V16L16 14 14 16Q10 14 8 10L10 8Z"/></svg></a>
 <button aria-label="Menu" aria-controls="menu" aria-expanded="false">☰</button></header>
 <main>
@@ -72,15 +87,63 @@ section{display:block;padding-block:55px}summary{gap:14px}details p{margin-left:
 <details><summary data-num="02">Real Estate</summary><p>We help buyers compare locations, arrange viewings and assess how well a property fits their needs. We also work with owners looking to sell.</p></details>
 <details><summary data-num="03">Property Management</summary><p>We handle day to day communication with tenants, coordinate maintenance and keep owners informed about the condition of their property.</p></details>
 <details><summary data-num="04">Investment Consultancy</summary><p>We help you compare property opportunities by looking at purchase costs, potential rental income, ongoing expenses and risks.</p></details></div></section>
+<section id="gallery" aria-labelledby="gallery-title">
+<div><small>Gallery</small><h2 id="gallery-title">Design inspiration</h2>
+<p>Explore ideas for your next property, from the way sunlight enters a room to the finishes on a staircase.</p></div>
+<figure aria-label="Architectural concepts" aria-roledescription="slideshow">
+<div class="photos">
+<div class="active" role="img" aria-label="A shaded entrance to a two storey home"></div>
+<div role="img" aria-hidden="true" aria-label="A living room opening onto a courtyard"></div>
+<div role="img" aria-hidden="true" aria-label="Apartments with balconies overlooking a hillside"></div>
+<div role="img" aria-hidden="true" aria-label="Curved staircase alongside a brick wall"></div>
+</div>
+<figcaption><span>01 / 04</span>
+<button aria-label="Previous image"><svg viewBox="0 0 24 24"><path d="M21 12H3M11 4L3 12L11 20"/></svg></button>
+<button aria-label="Pause slideshow">Ⅱ</button>
+<button aria-label="Next image"><svg viewBox="0 0 24 24"><path d="M3 12H21M13 4L21 12L13 20"/></svg></button>
+</figcaption></figure></section>
 <section id="about"><div><small>About us</small><h2>Oyako Works<br>Limited</h2></div><p>A decision to buy land often leads to questions about building costs, rental demand and who will look after the property. At Oyako Works, you can discuss all three with the same team.</p></section>
 <section id="contact"><div><small>Contact us</small><h2>Talk to our team</h2></div>
 <div>Call Oyako Works Limited<a class="row" href="tel:+256704353824">+256 704 353 824<svg viewBox="0 0 20 20"><path d="M3 17 16 4M4 4H16V16"/></svg></a></div></section>
 </main>
 <footer><img class="logo" src="oyako.svg" alt="Oyako Works Limited"><span>© 2026 Oyako Works Limited</span><a href="#home">Back to top ↑</a></footer>
 <script>
-const b=document.querySelector('button'),n=document.querySelector('nav')
+const b=document.querySelector('header button'),n=document.querySelector('nav')
 function toggle(active){n.classList.toggle('open',active);b.setAttribute('aria-expanded',active);b.textContent=active?'×':'☰'}
 b.onclick=()=>toggle(!n.classList.contains('open'))
 document.addEventListener('click',e=>{if(!b.contains(e.target))toggle(false)})
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&n.classList.contains('open')){toggle(false);b.focus()}})
+
+const photos=document.querySelector('.photos'),slides=photos.children
+const [prev,play,next]=document.querySelectorAll('figcaption button')
+const count=document.querySelector('figcaption span')
+let pos=0,timer,playing=!matchMedia('(prefers-reduced-motion: reduce)').matches
+function show(step){
+ pos=(pos+step+slides.length)%slides.length
+ Array.from(slides).forEach((slide,i)=>{
+  slide.classList.toggle('active',pos===i)
+  slide.setAttribute('aria-hidden',String(i!==pos))
+ })
+ count.textContent=String(pos+1).padStart(2,'0')+' / 04'
+}
+function schedule(){
+ clearInterval(timer)
+ if(playing&&!document.hidden)timer=setInterval(()=>show(1),5500)
+ play.textContent=playing?'Ⅱ':'▶'
+ play.setAttribute('aria-label',playing?'Pause slideshow':'Play slideshow')
+}
+function move(step){playing=false;schedule();show(step)}
+prev.onclick=()=>move(-1)
+next.onclick=()=>move(1)
+play.onclick=()=>{playing=!playing;schedule()}
+let origin
+photos.ontouchstart=e=>{origin=e.touches.length===1?e.touches[0]:null}
+photos.ontouchend=e=>{
+ if(!origin)return
+ const end=e.changedTouches[0],dx=end.clientX-origin.clientX
+ if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(end.clientY-origin.clientY))move(dx<0?1:-1)
+ origin=null
+}
+document.addEventListener('visibilitychange',schedule)
+schedule()
 </script></body></html>
