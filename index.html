@@ -309,46 +309,56 @@ body img[src="featured/advice.webp"]{object-position:50% 50%}
  transform:translate(-23%,17%) scale(.85);
 }
 @media(max-width:760px) {
- .hero {padding-top:0}
+ .hero {
+  --apartment-thumbnail:clamp(62px,20vw,104px);
+  padding-top:0;
+ }
  .hero .hero-scene {display:none}
  .hero .hero-apartment-designs {
   order:-1;
   align-self:center;
   max-width:none;
   width:calc(100% + 2 * var(--edge));
-  aspect-ratio:5 / 2;
-  margin:0 0 18px;
-  grid-template-columns:minmax(0,4fr) minmax(0,1fr);
+  height:calc(3 * var(--apartment-thumbnail));
+  margin:0 0 7px;
+  grid-template-columns:minmax(0,1fr) var(--apartment-thumbnail);
   grid-template-rows:repeat(3,minmax(0,1fr));
   gap:0;
-  overflow:hidden;
   background:#10251f;
  }
  .hero .hero-apartment-designs::after {
   content:"";
   position:absolute;
-  inset:auto 0 0;
-  z-index:1;
-  height:5px;
-  background:linear-gradient(transparent,#10251f);
-  backdrop-filter:blur(2px);
-  mask-image:linear-gradient(transparent,#000);
+  inset:100% 0 auto;
+  height:7px;
+  background:linear-gradient(#2c413a66,transparent);
   pointer-events:none;
  }
  .hero-design-label {display:none}
  .hero-apartment-frame {
+  --apartment-photo:url("oyako-evening.webp");
   display:block;
+  position:relative;
   grid-area:1 / 1 / 4 / 2;
   min-width:0;
   min-height:0;
   overflow:hidden;
+  background:#10251f;
+ }
+ .hero-apartment-frame::before {
+  content:"";
+  position:absolute;
+  inset:-16px;
+  background:var(--apartment-photo) center / cover no-repeat;
+  filter:blur(16px) brightness(.65);
+  opacity:.65;
  }
  .hero-apartment-main {
   display:block;
+  position:relative;
   width:100%;
   height:100%;
-  object-fit:cover;
-  object-position:center 45%;
+  object-fit:contain;
  }
  .hero-apartment-designs button {
   display:block;
@@ -358,7 +368,7 @@ body img[src="featured/advice.webp"]{object-position:50% 50%}
   padding:0;
   border:0;
   border-left:1px solid #e8e0d18c;
-  background:#10251f;
+  background:#30463e;
   overflow:hidden;
   cursor:pointer;
  }
@@ -371,6 +381,7 @@ body img[src="featured/advice.webp"]{object-position:50% 50%}
  .hero-apartment-designs button:nth-of-type(n) img {
   height:100%;
   aspect-ratio:auto;
+  object-fit:contain;
   border:0;
   border-radius:0;
   box-shadow:none;
@@ -490,8 +501,10 @@ const mobileHero=matchMedia('(max-width:760px)')
      const thumbnail=button.querySelector('img')
      const previousSource=mainPhoto.getAttribute('src')
      const previousDescription=mainPhoto.alt
-     mainPhoto.src=thumbnail.getAttribute('src')
+     const nextSource=thumbnail.getAttribute('src')
+     mainPhoto.src=nextSource
      mainPhoto.alt=thumbnail.alt
+     mainPhoto.parentElement.style.setProperty('--apartment-photo','url('+JSON.stringify(nextSource)+')')
      thumbnail.src=previousSource
      thumbnail.alt=previousDescription
      button.setAttribute('aria-label','Show '+previousDescription)
