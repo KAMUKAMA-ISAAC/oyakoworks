@@ -360,9 +360,11 @@ body img[src="featured/advice.webp"]{object-position:50% 50%}
   backdrop-filter:none;
   mask-image:none;
  }
+ .hero .hero-apartment-designs:has(.hero-apartment-main[src="oyako-evening.webp"]) {
+  grid-template-columns:minmax(0,1fr) clamp(44px,13vw,90px);
+ }
  .hero-apartment-main[src="oyako-evening.webp"] {
-  object-fit:contain;
-  object-position:center;
+  object-position:97% 30%;
  }
  .hero-apartment-designs button {
   display:block;
