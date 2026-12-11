@@ -274,14 +274,18 @@ body img[src="featured/advice.webp"]{object-position:50% 50%}
  width:min(36vw,390px);
  margin-top:clamp(18px,2.4vw,32px);
 }
-.hero.hero-secondary-slide .hero-apartment-designs { visibility:hidden }
+@media(min-width:761px) {
+ .hero.hero-secondary-slide .hero-apartment-designs {visibility:hidden}
+}
 .hero-design-label {
  grid-column:1 / -1;
  color:#f3eee4;
  font-size:12px;
  line-height:1.3;
 }
-.hero-apartment-designs img {
+.hero-apartment-main {display:none}
+.hero-apartment-designs button {display:contents}
+.hero-apartment-designs button img {
  display:block;
  width:100%;
  height:auto;
@@ -290,24 +294,69 @@ body img[src="featured/advice.webp"]{object-position:50% 50%}
  border:1px solid #e8e0d1b3;
  border-radius:3px;
  background:#10251f;
-}
-.hero-apartment-designs img {
  position:relative;
  box-shadow:0 5px 14px #0b19178c;
 }
-.hero-apartment-designs img:first-of-type {
+.hero-apartment-designs button:first-of-type img {
  z-index:1;
  transform:translate(23%,8%) scale(.9);
 }
-.hero-apartment-designs img:nth-of-type(2) {
+.hero-apartment-designs button:nth-of-type(2) img {
  z-index:2;
 }
-.hero-apartment-designs img:last-of-type {
+.hero-apartment-designs button:last-of-type img {
  z-index:1;
  transform:translate(-23%,17%) scale(.85);
 }
 @media(max-width:760px) {
- .hero .hero-apartment-designs {width:min(100%,390px)}
+ .hero .hero-scene {display:none}
+ .hero .hero-apartment-designs {
+  position:absolute;
+  inset:0 0 auto;
+  max-width:none;
+  width:100%;
+  height:calc(var(--photo-height) * .84);
+  margin:0;
+  padding:10px var(--edge);
+  grid-template-columns:minmax(0,1fr) clamp(56px,19vw,94px);
+  grid-template-rows:repeat(3,minmax(0,1fr));
+  gap:6px;
+ }
+ .hero-design-label {display:none}
+ .hero-apartment-main {
+  display:block;
+  grid-area:1 / 1 / 4 / 2;
+  width:100%;
+  height:100%;
+  min-height:0;
+  object-fit:cover;
+  object-position:center top;
+  border-radius:4px;
+ }
+ .hero-apartment-designs button {
+  display:block;
+  grid-column:2;
+  min-width:0;
+  min-height:0;
+  padding:0;
+  border:1px solid #e8e0d1b3;
+  border-radius:4px;
+  background:#10251f;
+  overflow:hidden;
+  cursor:pointer;
+ }
+ .hero-apartment-designs button:focus-visible {
+  outline:2px solid #f3eee4;
+  outline-offset:2px;
+ }
+ .hero-apartment-designs button:nth-of-type(n) img {
+  height:100%;
+  aspect-ratio:auto;
+  border:0;
+  border-radius:0;
+  box-shadow:none;
+  transform:none;
+ }
 }
 </style></head>
 <body id="home"><header>
@@ -327,9 +376,10 @@ body img[src="featured/advice.webp"]{object-position:50% 50%}
 <a class="more" href="#services">Explore our services</a>
  <div class="hero-apartment-designs" role="group" aria-labelledby="hero-design-label">
   <span id="hero-design-label" class="hero-design-label">Apartment design concepts</span>
-  <img src="hero-apartments/stone-balconies.jpg" width="362" height="362" alt="Apartment concept with stone columns and recessed balconies" decoding="async" fetchpriority="low">
-  <img src="hero-apartments/timber-entrance.jpg" width="362" height="362" alt="Apartment concept with a timber-lined central entrance" decoding="async" fetchpriority="low">
-  <img src="hero-apartments/corner-terraces.jpg" width="362" height="362" alt="Corner apartment concept with wraparound terraces" decoding="async" fetchpriority="low">
+  <img class="hero-apartment-main" src="oyako-evening.webp" alt="Evening exterior view" decoding="async">
+  <button type="button" disabled aria-label="Show apartment concept with stone columns and recessed balconies"><img src="hero-apartments/stone-balconies.jpg" width="362" height="362" alt="Apartment concept with stone columns and recessed balconies" decoding="async" fetchpriority="low"></button>
+  <button type="button" disabled aria-label="Show apartment concept with a timber-lined central entrance"><img src="hero-apartments/timber-entrance.jpg" width="362" height="362" alt="Apartment concept with a timber-lined central entrance" decoding="async" fetchpriority="low"></button>
+  <button type="button" disabled aria-label="Show corner apartment concept with wraparound terraces"><img src="hero-apartments/corner-terraces.jpg" width="362" height="362" alt="Corner apartment concept with wraparound terraces" decoding="async" fetchpriority="low"></button>
  </div>
 </div>
 <section id="services"><div><small>What we do</small><h2>Our services</h2></div>
@@ -407,15 +457,39 @@ body img[src="featured/advice.webp"]{object-position:50% 50%}
 <script>
 const hero=document.querySelector('.hero')
 const heroMotion=matchMedia('(prefers-reduced-motion: reduce)')
+const mobileHero=matchMedia('(max-width:760px)')
+{
+ const mainPhoto=hero.querySelector('.hero-apartment-main')
+ const photoButtons=hero.querySelectorAll('.hero-apartment-designs button')
+ function updatePhotoButtons(){
+   for(const button of photoButtons)button.disabled=!mobileHero.matches
+ }
+ for(const button of photoButtons){
+   button.addEventListener('click',()=>{
+     if(!mobileHero.matches)return
+     const thumbnail=button.querySelector('img')
+     const previousSource=mainPhoto.getAttribute('src')
+     const previousDescription=mainPhoto.alt
+     mainPhoto.src=thumbnail.getAttribute('src')
+     mainPhoto.alt=thumbnail.alt
+     thumbnail.src=previousSource
+     thumbnail.alt=previousDescription
+     button.setAttribute('aria-label','Show '+previousDescription)
+   })
+ }
+ mobileHero.addEventListener('change',updatePhotoButtons)
+ updatePhotoButtons()
+}
 {
  const scene=hero.querySelector('.hero-scene')
  const photos=[...new Set(Array.from(document.querySelectorAll('.gallery-tile[data-hero]'),tile=>tile.dataset.image))]
  let index=0,timer,request=0
  function scheduleHero(){
    clearTimeout(timer)
-   if(photos.length>1&&!heroMotion.matches&&!document.hidden) timer=setTimeout(()=>step(1),request===0?12000:6500)
+   if(photos.length>1&&!mobileHero.matches&&!heroMotion.matches&&!document.hidden) timer=setTimeout(()=>step(1),request===0?12000:6500)
  }
  function step(delta){
+   if(mobileHero.matches)return
    const token=++request
    index=(index+delta+photos.length)%photos.length
    const img=new Image()
@@ -429,12 +503,13 @@ const heroMotion=matchMedia('(prefers-reduced-motion: reduce)')
      hero.classList.toggle('hero-secondary-slide',index!==0)
      if(old)setTimeout(()=>old.remove(),heroMotion.matches?0:1300)
    }
-   if(index===0)img.style.objectPosition=matchMedia('(max-width:760px)').matches?'right top':'center top'
+   if(index===0)img.style.objectPosition='center top'
    img.src=photos[index]
    scheduleHero()
  }
  document.addEventListener('visibilitychange',scheduleHero)
  heroMotion.addEventListener('change',scheduleHero)
+ mobileHero.addEventListener('change',scheduleHero)
  if(photos.length>1){
    let start=null
    hero.addEventListener('touchstart',e=>{start=e.touches.length===1&&!e.target.closest('button,a')?e.touches[0]:null},{passive:true})
