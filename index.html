@@ -325,20 +325,8 @@ body img[src="featured/advice.webp"]{object-position:50% 50%}
   margin:0 0 7px;
   grid-template-columns:minmax(0,1fr) var(--apartment-thumbnail);
   grid-template-rows:repeat(3,minmax(0,1fr));
-  row-gap:2px;
-  column-gap:0;
+  gap:2px;
   background:#10251f;
- }
- .hero .hero-apartment-designs::after {
-  content:"";
-  position:absolute;
-  inset:auto 0 0;
-  z-index:2;
-  height:12px;
-  background:linear-gradient(transparent,#10251f);
-  backdrop-filter:blur(5px);
-  mask-image:linear-gradient(transparent 5%,#000 100%);
-  pointer-events:none;
  }
  .hero-design-label {display:none}
  .hero-apartment-frame {
@@ -350,6 +338,18 @@ body img[src="featured/advice.webp"]{object-position:50% 50%}
   overflow:hidden;
   border-radius:3px;
   background:#10251f;
+ }
+ .hero-apartment-frame::before {
+  content:"";
+  position:absolute;
+  inset:auto 0 0;
+  height:16px;
+  background:linear-gradient(transparent,#10251f55);
+  -webkit-backdrop-filter:blur(4px);
+  backdrop-filter:blur(4px);
+  -webkit-mask-image:linear-gradient(transparent,#000);
+  mask-image:linear-gradient(transparent,#000);
+  pointer-events:none;
  }
  .hero-apartment-frame::after {
   content:"";
@@ -365,13 +365,6 @@ body img[src="featured/advice.webp"]{object-position:50% 50%}
   height:100%;
   object-fit:cover;
   object-position:center 42%;
- }
- .hero .hero-apartment-designs:has(.hero-apartment-main[src="oyako-evening.webp"])::after {
-  inset:100% 0 auto;
-  height:7px;
-  background:linear-gradient(#2c413a66,transparent);
-  backdrop-filter:none;
-  mask-image:none;
  }
  .hero .hero-apartment-designs:has(.hero-apartment-main[src="oyako-evening.webp"]) {
   grid-template-columns:minmax(0,1fr) clamp(44px,13vw,90px);
@@ -508,25 +501,36 @@ const heroMotion=matchMedia('(prefers-reduced-motion: reduce)')
 const mobileHero=matchMedia('(max-width:760px)')
 {
  const mainPhoto=hero.querySelector('.hero-apartment-main')
- const photoButtons=hero.querySelectorAll('.hero-apartment-designs button')
+ const photoButtons=[...hero.querySelectorAll('.hero-apartment-designs button')]
+ let nextPhoto=0
+ let mobileTimer
+ function scheduleMobilePhotos(){
+   clearTimeout(mobileTimer)
+   if(mobileHero.matches&&!heroMotion.matches&&!document.hidden) {
+     mobileTimer=setTimeout(()=>showMobilePhoto(nextPhoto),10000)
+   }
+ }
+ function showMobilePhoto(index){
+   const button=photoButtons[index]
+   const thumbnail=button.querySelector('img')
+   const previousSource=mainPhoto.getAttribute('src')
+   const previousDescription=mainPhoto.alt
+   mainPhoto.src=thumbnail.getAttribute('src')
+   mainPhoto.alt=thumbnail.alt
+   thumbnail.src=previousSource
+   thumbnail.alt=previousDescription
+   button.setAttribute('aria-label','Show '+previousDescription)
+   nextPhoto=(index+1)%photoButtons.length
+   scheduleMobilePhotos()
+ }
  function updatePhotoButtons(){
    for(const button of photoButtons)button.disabled=!mobileHero.matches
+   scheduleMobilePhotos()
  }
- for(const button of photoButtons){
-   button.addEventListener('click',()=>{
-     if(!mobileHero.matches)return
-     const thumbnail=button.querySelector('img')
-     const previousSource=mainPhoto.getAttribute('src')
-     const previousDescription=mainPhoto.alt
-     const nextSource=thumbnail.getAttribute('src')
-     mainPhoto.src=nextSource
-     mainPhoto.alt=thumbnail.alt
-     thumbnail.src=previousSource
-     thumbnail.alt=previousDescription
-     button.setAttribute('aria-label','Show '+previousDescription)
-   })
- }
+ photoButtons.forEach((button,index)=>button.addEventListener('click',()=>showMobilePhoto(index)))
  mobileHero.addEventListener('change',updatePhotoButtons)
+ heroMotion.addEventListener('change',scheduleMobilePhotos)
+ document.addEventListener('visibilitychange',scheduleMobilePhotos)
  updatePhotoButtons()
 }
 {
