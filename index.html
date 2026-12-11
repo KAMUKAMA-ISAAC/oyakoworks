@@ -266,6 +266,34 @@ body img[src="featured/advice.webp"]{object-position:50% 50%}
  .hero-scene img[src^="featured/"]{padding:12px 0 24px;box-sizing:border-box}
  .hero-scene img:is([src$="/advice.webp"],[src$="/consultancy.webp"]){padding:14px 6% 34px}
 }
+
+.hero .hero-apartment-designs {
+ display:grid;
+ grid-template-columns:repeat(3,minmax(0,1fr));
+ gap:clamp(7px,1vw,12px);
+ width:min(36vw,390px);
+ margin-top:clamp(18px,2.4vw,32px);
+}
+.hero.hero-secondary-slide .hero-apartment-designs { visibility:hidden }
+.hero-design-label {
+ grid-column:1 / -1;
+ color:#f3eee4;
+ font-size:12px;
+ line-height:1.3;
+}
+.hero-apartment-designs img {
+ display:block;
+ width:100%;
+ height:auto;
+ aspect-ratio:1;
+ object-fit:cover;
+ border:1px solid #e8e0d1b3;
+ border-radius:3px;
+ background:#10251f;
+}
+@media(max-width:760px) {
+ .hero .hero-apartment-designs {width:min(100%,390px)}
+}
 </style></head>
 <body id="home"><header>
 <a href="#home"><img class="logo" src="oyako.svg" alt="Oyako Works Limited"></a>
@@ -282,6 +310,12 @@ body img[src="featured/advice.webp"]{object-position:50% 50%}
 <h1><span class="hero-line">Construction,</span><span class="hero-line">Real Estate &amp;</span><span class="hero-line hero-financial">Financial Consultancy</span></h1>
 <p>Professional construction, real estate and financial consultancy services in Uganda.</p>
 <a class="more" href="#services">Explore our services</a>
+ <div class="hero-apartment-designs" role="group" aria-labelledby="hero-design-label">
+  <span id="hero-design-label" class="hero-design-label">Apartment design concepts</span>
+  <img src="hero-apartments/stone-balconies.jpg" width="362" height="362" alt="Apartment concept with stone columns and recessed balconies" decoding="async" fetchpriority="low">
+  <img src="hero-apartments/timber-entrance.jpg" width="362" height="362" alt="Apartment concept with a timber-lined central entrance" decoding="async" fetchpriority="low">
+  <img src="hero-apartments/corner-terraces.jpg" width="362" height="362" alt="Corner apartment concept with wraparound terraces" decoding="async" fetchpriority="low">
+ </div>
 </div>
 <section id="services"><div><small>What we do</small><h2>Our services</h2></div>
 <div><details><summary data-num="01">Construction</summary>
@@ -364,7 +398,7 @@ const heroMotion=matchMedia('(prefers-reduced-motion: reduce)')
  let index=0,timer,request=0
  function scheduleHero(){
    clearTimeout(timer)
-   if(photos.length>1&&!heroMotion.matches&&!document.hidden) timer=setTimeout(()=>step(1),6500)
+   if(photos.length>1&&!heroMotion.matches&&!document.hidden) timer=setTimeout(()=>step(1),request===0?12000:6500)
  }
  function step(delta){
    const token=++request
@@ -377,6 +411,7 @@ const heroMotion=matchMedia('(prefers-reduced-motion: reduce)')
      scene.append(img)
      void img.offsetWidth
      img.classList.add('shown')
+     hero.classList.toggle('hero-secondary-slide',index!==0)
      if(old)setTimeout(()=>old.remove(),heroMotion.matches?0:1300)
    }
    if(index===0)img.style.objectPosition=matchMedia('(max-width:760px)').matches?'right top':'center top'
