@@ -65,11 +65,12 @@ button{display:none}
 body{font-size:15px}
 header{padding:10px 3vw 10px 4vw;gap:4px}
 header .logo{width:clamp(102px,29vw,145px)}
-.actions{display:grid;grid-template-columns:repeat(3,minmax(44px,1fr));flex:1;max-width:318px;gap:6px;margin-left:auto;align-items:stretch}
-.actions .btn{min-width:44px;min-height:44px;background:var(--accent);border:0;color:white;border-radius:5px;font:500 13px/1.25 Arial,sans-serif;gap:5px;padding:0 3px}
-.actions .btn svg{order:-1;width:18px;height:18px;flex:none}
+.actions{display:grid;grid-template-columns:repeat(3,minmax(44px,1fr));flex:1;max-width:252px;gap:5px;margin-left:auto;align-items:stretch}
+.actions .btn{min-width:44px;min-height:44px;background:var(--accent);border:1px solid var(--accent);color:white;border-radius:5px;font:600 12px/1.2 Arial,sans-serif;gap:4px;padding:0 3px}
+.actions .btn:is(.wa,.email-action){background:transparent;border-color:#19463a55;color:var(--accent)}
+.actions .btn svg{order:-1;width:16px;height:16px;flex:none}
 .actions .btn:not(.wa) svg{stroke-width:1.9;stroke-linejoin:round}
-.actions .btn:is(:hover,:active){background:#102f27}
+.actions .btn:is(:hover,:active){background:#102f27;border-color:#102f27;color:white}
 header button{display:block;background:none;color:inherit;border:none;font-size:21px;padding:0;width:44px;height:44px;cursor:pointer;flex:none}
 h2{font-size:clamp(30px,7.7vw,38px);margin:10px 0 18px}
 #about p{font-size:clamp(19px,4.9vw,22px)}
@@ -124,9 +125,9 @@ figcaption button:hover{background:var(--accent);color:white}
 }
 @media(max-width:480px){
  header .logo{width:clamp(86px,26vw,125px)}
- .actions{gap:4px;max-width:246px}
- .actions .btn{flex-direction:column;gap:3px;padding:4px 1px;font-size:10px}
- .actions .btn svg{width:17px;height:17px}
+ .actions{gap:4px;max-width:168px}
+ .actions .btn{flex-direction:column;gap:2px;padding:3px 1px;font-size:9.5px}
+ .actions .btn svg{width:15px;height:15px}
 }
 @media(max-width:760px){nav{gap:20px}figure{margin-top:26px}#gallery p{font-size:15px}}
 @media(prefers-reduced-motion:reduce){.photos img{transition:none}}
@@ -270,7 +271,10 @@ body img[src="featured/advice.webp"]{object-position:50% 50%}
  }
 }
 @media(max-width:760px){
- .contact-actions{justify-content:flex-start}
+ .contact-actions{justify-content:flex-start;gap:7px}
+ .contact-actions .call,.contact-email{padding-inline:11px;font-size:13px}
+ .contact-email{gap:6px}
+ .contact-email svg{width:15px;height:15px}
  .hero-scene img[src^="featured/"]{padding:12px 0 24px;box-sizing:border-box}
  .hero-scene img:is([src$="/advice.webp"],[src$="/consultancy.webp"]){padding:14px 6% 34px}
 }
