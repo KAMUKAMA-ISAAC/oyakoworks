@@ -330,12 +330,22 @@ body img[src="featured/advice.webp"]{object-position:50% 50%}
  }
  .hero-design-label {display:none}
  .hero-apartment-frame {
+  position:relative;
   display:block;
   grid-area:1 / 1 / 4 / 2;
   min-width:0;
   min-height:0;
   overflow:hidden;
+  border-radius:3px;
   background:#10251f;
+ }
+ .hero-apartment-frame::after {
+  content:"";
+  position:absolute;
+  inset:0;
+  border:1px solid #e8e0d1b3;
+  border-radius:inherit;
+  pointer-events:none;
  }
  .hero-apartment-main {
   display:block;
