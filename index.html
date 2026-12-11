@@ -270,7 +270,8 @@ body img[src="featured/advice.webp"]{object-position:50% 50%}
 .hero .hero-apartment-designs {
  display:grid;
  grid-template-columns:repeat(3,minmax(0,1fr));
- gap:clamp(7px,1vw,12px);
+ column-gap:3px;
+ row-gap:10px;
  width:min(36vw,390px);
  margin-top:clamp(18px,2.4vw,32px);
 }
@@ -297,17 +298,6 @@ body img[src="featured/advice.webp"]{object-position:50% 50%}
  position:relative;
  box-shadow:0 5px 14px #0b19178c;
 }
-.hero-apartment-designs button:first-of-type img {
- z-index:1;
- transform:translate(23%,8%) scale(.9);
-}
-.hero-apartment-designs button:nth-of-type(2) img {
- z-index:2;
-}
-.hero-apartment-designs button:last-of-type img {
- z-index:1;
- transform:translate(-23%,17%) scale(.85);
-}
 @media(max-width:760px) {
  .hero {
   --apartment-thumbnail:clamp(62px,20vw,104px);
@@ -323,7 +313,8 @@ body img[src="featured/advice.webp"]{object-position:50% 50%}
   margin:0 0 7px;
   grid-template-columns:minmax(0,1fr) var(--apartment-thumbnail);
   grid-template-rows:repeat(3,minmax(0,1fr));
-  gap:0;
+  row-gap:2px;
+  column-gap:0;
   background:#10251f;
  }
  .hero .hero-apartment-designs::after {
@@ -372,9 +363,9 @@ body img[src="featured/advice.webp"]{object-position:50% 50%}
   min-width:0;
   min-height:0;
   padding:0;
-  border:0;
-  border-left:1px solid #e8e0d18c;
-  background:#30463e;
+  border:1px solid #e8e0d1b3;
+  border-radius:3px;
+  background:#10251f;
   overflow:hidden;
   cursor:pointer;
  }
@@ -384,15 +375,12 @@ body img[src="featured/advice.webp"]{object-position:50% 50%}
   outline:2px solid #f3eee4;
   outline-offset:-3px;
  }
- .hero-apartment-designs button:nth-of-type(n) img {
+ .hero-apartment-designs button img {
   height:100%;
   aspect-ratio:auto;
-  object-fit:contain;
   border:0;
   border-radius:0;
   box-shadow:none;
-  transform:none;
-  z-index:auto;
  }
 }
 </style></head>
