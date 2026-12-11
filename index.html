@@ -353,8 +353,19 @@ body img[src="featured/advice.webp"]{object-position:50% 50%}
   object-fit:cover;
   object-position:center 42%;
  }
+ .hero .hero-apartment-designs:has(.hero-apartment-main[src="oyako-evening.webp"]) {
+  height:calc((100vw - var(--apartment-thumbnail)) / 2);
+ }
+ .hero .hero-apartment-designs:has(.hero-apartment-main[src="oyako-evening.webp"])::after {
+  inset:100% 0 auto;
+  height:7px;
+  background:linear-gradient(#2c413a66,transparent);
+  backdrop-filter:none;
+  mask-image:none;
+ }
  .hero-apartment-main[src="oyako-evening.webp"] {
-  object-position:69% top;
+  object-fit:contain;
+  object-position:center;
  }
  .hero-apartment-designs button {
   display:block;
@@ -383,12 +394,6 @@ body img[src="featured/advice.webp"]{object-position:50% 50%}
   box-shadow:none;
   transform:none;
   z-index:auto;
- }
-}
-@media(max-width:700px) {
- .hero-apartment-main[src="oyako-evening.webp"] {
-  transform:scale(1.045);
-  transform-origin:right top;
  }
 }
 </style></head>
