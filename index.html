@@ -291,6 +291,21 @@ body img[src="featured/advice.webp"]{object-position:50% 50%}
  border-radius:3px;
  background:#10251f;
 }
+.hero-apartment-designs img {
+ position:relative;
+ box-shadow:0 5px 14px #0b19178c;
+}
+.hero-apartment-designs img:first-of-type {
+ z-index:1;
+ transform:translate(23%,8%) scale(.9);
+}
+.hero-apartment-designs img:nth-of-type(2) {
+ z-index:2;
+}
+.hero-apartment-designs img:last-of-type {
+ z-index:1;
+ transform:translate(-23%,17%) scale(.85);
+}
 @media(max-width:760px) {
  .hero .hero-apartment-designs {width:min(100%,390px)}
 }
