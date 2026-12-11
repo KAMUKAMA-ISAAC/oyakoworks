@@ -309,74 +309,64 @@ body img[src="featured/advice.webp"]{object-position:50% 50%}
  transform:translate(-23%,17%) scale(.85);
 }
 @media(max-width:760px) {
- .hero {
-  --apartment-photo-height:clamp(238px,72vw,440px);
-  padding-top:calc(var(--apartment-photo-height) * .61);
- }
+ .hero {padding-top:0}
  .hero .hero-scene {display:none}
- .hero > :is(small,h1,p,.more) {z-index:1}
  .hero .hero-apartment-designs {
-  position:absolute;
-  inset:0 0 auto;
-  z-index:0;
+  order:-1;
+  align-self:center;
   max-width:none;
-  width:100%;
-  height:var(--apartment-photo-height);
-  margin:0;
-  padding:12px var(--edge) 0;
-  grid-template-columns:minmax(0,1fr) clamp(52px,16vw,86px);
-  grid-template-rows:repeat(3,clamp(34px,9.5vw,48px));
-  gap:2px;
+  width:calc(100% + 2 * var(--edge));
+  aspect-ratio:5 / 2;
+  margin:0 0 18px;
+  grid-template-columns:minmax(0,4fr) minmax(0,1fr);
+  grid-template-rows:repeat(3,minmax(0,1fr));
+  gap:0;
+  overflow:hidden;
+  background:#10251f;
+ }
+ .hero .hero-apartment-designs::after {
+  content:"";
+  position:absolute;
+  inset:auto 0 0;
+  z-index:1;
+  height:5px;
+  background:linear-gradient(transparent,#10251f);
+  backdrop-filter:blur(2px);
+  mask-image:linear-gradient(transparent,#000);
   pointer-events:none;
  }
  .hero-design-label {display:none}
  .hero-apartment-frame {
   display:block;
-  position:absolute;
-  inset:0;
+  grid-area:1 / 1 / 4 / 2;
+  min-width:0;
+  min-height:0;
   overflow:hidden;
- }
- .hero-apartment-frame::before,
- .hero-apartment-frame::after {
-  content:"";
-  position:absolute;
-  inset:0;
- }
- .hero-apartment-frame::before {
-  z-index:1;
-  backdrop-filter:blur(8px);
-  mask-image:linear-gradient(transparent 35%,#000 90%);
- }
- .hero-apartment-frame::after {
-  z-index:2;
-  background:linear-gradient(180deg,transparent 26%,#10251f36 42%,#10251fca 63%,#10251f 100%);
  }
  .hero-apartment-main {
   display:block;
   width:100%;
   height:100%;
   object-fit:cover;
-  object-position:center 42%;
+  object-position:center 45%;
  }
  .hero-apartment-designs button {
   display:block;
-  position:relative;
-  z-index:1;
   grid-column:2;
   min-width:0;
   min-height:0;
   padding:0;
   border:0;
+  border-left:1px solid #e8e0d18c;
   background:#10251f;
   overflow:hidden;
-  pointer-events:auto;
   cursor:pointer;
  }
- .hero-apartment-designs button:first-of-type {border-radius:5px 5px 0 0}
- .hero-apartment-designs button:last-of-type {border-radius:0 0 5px 5px}
  .hero-apartment-designs button:focus-visible {
+  position:relative;
+  z-index:1;
   outline:2px solid #f3eee4;
-  outline-offset:2px;
+  outline-offset:-3px;
  }
  .hero-apartment-designs button:nth-of-type(n) img {
   height:100%;
