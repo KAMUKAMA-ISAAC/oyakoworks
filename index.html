@@ -353,6 +353,9 @@ body img[src="featured/advice.webp"]{object-position:50% 50%}
   object-fit:cover;
   object-position:center 42%;
  }
+ .hero-apartment-main[src="oyako-evening.webp"] {
+  object-position:75% top;
+ }
  .hero-apartment-designs button {
   display:block;
   grid-column:2;
@@ -380,6 +383,12 @@ body img[src="featured/advice.webp"]{object-position:50% 50%}
   box-shadow:none;
   transform:none;
   z-index:auto;
+ }
+}
+@media(max-width:700px) {
+ .hero-apartment-main[src="oyako-evening.webp"] {
+  transform:scale(1.045);
+  transform-origin:right top;
  }
 }
 </style></head>
